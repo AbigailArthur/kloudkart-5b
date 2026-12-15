@@ -1,0 +1,101 @@
+# Freshness alert test
+
+## Timeline
+16:09:09 UTC  monitor and generator started
+16:09:53 UTC  streaming job stopped
+16:11:31 UTC  streaming job started again
+16:12:11 UTC  generator finished (feed silent from here on)
+16:14:11 UTC  monitor finished
+
+## Mails received by Mailpit
+2026-12-15T16:10:24.129Z  [KloudKart] STALE: live shopper data 33 s behind
+2026-12-15T16:11:57.293Z  [KloudKart] RECOVERED: live shopper data is fresh
+
+## Body of the first mail
+Live shopper data is 33 seconds behind (limit 30 s).
+
+11 file(s) have landed but are not yet in the database; the oldest is
+events_000015_20261215T160950.csv, landed 16:09:50 UTC.
+
+The streaming job is NOT running: start it with .\ops.ps1 start
+
+Nothing is lost: waiting files are counted as soon as the job catches up,
+and no number is counted twice. Until then the dashboard is behind.
+Check: .\ops.ps1 status    Job log: checkpoints\stream_events.log
+
+
+
+## Monitor output
+monitoring: alert when a file waits over 30 s; check every 5 s; inbox http://localhost:8025
+16:09:11 waiting   1 file(s), oldest    0 s
+16:09:17 waiting   3 file(s), oldest    6 s
+16:09:23 waiting   5 file(s), oldest   12 s
+16:09:29 waiting   6 file(s), oldest   15 s
+16:09:35 waiting   1 file(s), oldest    0 s
+16:09:41 waiting   1 file(s), oldest    1 s
+16:09:48 waiting   1 file(s), oldest    1 s
+16:09:54 waiting   2 file(s), oldest    4 s
+16:10:00 waiting   4 file(s), oldest   10 s
+16:10:05 waiting   6 file(s), oldest   16 s
+16:10:11 waiting   8 file(s), oldest   21 s
+16:10:17 waiting   9 file(s), oldest   27 s
+16:10:22 waiting  11 file(s), oldest   33 s
+  mail sent: [KloudKart] STALE: live shopper data 33 s behind
+16:10:29 waiting  13 file(s), oldest   39 s
+16:10:34 waiting  15 file(s), oldest   45 s
+16:10:40 waiting  17 file(s), oldest   50 s
+16:10:46 waiting  19 file(s), oldest   56 s
+16:10:51 waiting  21 file(s), oldest   62 s
+16:10:57 waiting  23 file(s), oldest   67 s
+16:11:02 waiting  25 file(s), oldest   73 s
+16:11:08 waiting  27 file(s), oldest   78 s
+16:11:14 waiting  29 file(s), oldest   84 s
+16:11:20 waiting  30 file(s), oldest   90 s
+16:11:25 waiting  32 file(s), oldest   96 s
+16:11:31 waiting  34 file(s), oldest  102 s
+16:11:37 waiting  36 file(s), oldest  108 s
+16:11:43 waiting  38 file(s), oldest  114 s
+16:11:49 waiting  40 file(s), oldest  119 s
+16:11:55 waiting   1 file(s), oldest    2 s
+  mail sent: [KloudKart] RECOVERED: live shopper data is fresh
+16:12:02 waiting   0 file(s), oldest    0 s
+16:12:07 waiting   0 file(s), oldest    0 s
+16:12:13 waiting   0 file(s), oldest    0 s
+16:12:19 waiting   0 file(s), oldest    0 s
+16:12:25 waiting   0 file(s), oldest    0 s
+16:12:30 waiting   0 file(s), oldest    0 s
+16:12:36 waiting   0 file(s), oldest    0 s
+16:12:42 waiting   0 file(s), oldest    0 s
+16:12:47 waiting   0 file(s), oldest    0 s
+16:12:53 waiting   0 file(s), oldest    0 s
+16:12:58 waiting   0 file(s), oldest    0 s
+16:13:04 waiting   0 file(s), oldest    0 s
+16:13:09 waiting   0 file(s), oldest    0 s
+16:13:15 waiting   0 file(s), oldest    0 s
+16:13:21 waiting   0 file(s), oldest    0 s
+16:13:26 waiting   0 file(s), oldest    0 s
+16:13:32 waiting   0 file(s), oldest    0 s
+16:13:37 waiting   0 file(s), oldest    0 s
+16:13:43 waiting   0 file(s), oldest    0 s
+16:13:48 waiting   0 file(s), oldest    0 s
+16:13:54 waiting   0 file(s), oldest    0 s
+16:14:00 waiting   0 file(s), oldest    0 s
+16:14:05 waiting   0 file(s), oldest    0 s
+
+## Reconciliation after the incident
+generator rows written,4718
+item,value
+ledger: files,60
+ledger: data lines,4718
+ledger: new events,4676
+ledger: repeats,38
+ledger: quarantined,4
+ledger: micro-batches,16
+event: rows,4676
+event: purchases,127
+scoreboard: events (must equal event rows),4676
+scoreboard: purchases,127
+event: category_conflicts_catalogue,22
+event: usable price on a catalogue product,4604
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,4
