@@ -1,0 +1,8 @@
+# secrets: the only place a password lives
+.env
+# the feed and Spark's progress: produced by running, never committed
+landing/
+checkpoints/
+loadtest/landing*/
+__pycache__/
+*.pyc
