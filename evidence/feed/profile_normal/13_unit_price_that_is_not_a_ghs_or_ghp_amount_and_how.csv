@@ -1,0 +1,16 @@
+unit_price_text,currency,rows,products
+(null),(null),83,22
+GHS 240.00,GHS,71,23
+(null),GHS,64,23
+"1,240.00",GHS,56,19
+null,GHS,50,18
+N/A,GHS,47,18
+2245.47,(null),3,1
+GHS 240.00,GHp,3,2
+171.18,(null),2,1
+283.55,(null),2,1
+293.61,(null),2,1
+6083.35,(null),1,0
+466.18,(null),1,1
+null,GHp,1,1
+193.45,(null),1,1

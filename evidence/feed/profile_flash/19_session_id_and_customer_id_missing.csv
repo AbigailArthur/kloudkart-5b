@@ -1,0 +1,2 @@
+count(1),sum((session_id IS NULL)),sum((customer_id IS NULL))
+11527,54,4748

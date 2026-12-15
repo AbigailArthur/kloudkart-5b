@@ -1,0 +1,67 @@
+product_id,category,count,with_usable_price,at_products_usual_price
+9001,Phones and Accessories,1903,1900,1900
+9001,Fashion,3,3,3
+9001,Groceries,1,1,1
+9002,Phones and Accessories,1854,1846,1846
+9002,Groceries,6,6,6
+9002,Fashion,4,4,4
+9004,Phones and Accessories,1817,1809,1809
+9004,Fashion,3,3,3
+9004,Groceries,2,2,2
+9006,Phones and Accessories,1775,1758,1758
+9006,Fashion,5,5,5
+9007,Phones and Accessories,1889,1877,1877
+9007,Groceries,3,3,3
+9007,Fashion,2,2,2
+9009,Appliances,1874,1864,1864
+9009,Phones and Accessories,8,8,8
+9009,Fashion,1,1,1
+9010,Appliances,1934,1922,1922
+9010,Groceries,5,3,3
+9010,Phones and Accessories,3,3,3
+9010,Fashion,1,1,1
+9011,Appliances,1811,1800,1800
+9011,Phones and Accessories,6,6,6
+9011,Groceries,6,6,6
+9011,Fashion,2,2,2
+9012,Appliances,1759,1742,1742
+9012,Phones and Accessories,6,6,6
+9012,Groceries,2,2,2
+9013,Appliances,1853,1843,1843
+9013,Phones and Accessories,2,2,2
+9013,Groceries,1,1,1
+9014,Appliances,1809,1793,1793
+9014,Phones and Accessories,3,3,3
+9014,Groceries,2,2,2
+9015,Fashion,1613,1605,1605
+9015,Phones and Accessories,7,7,7
+9015,Groceries,6,6,6
+9016,Fashion,1737,1714,1714
+9016,Phones and Accessories,12,12,12
+9016,Groceries,1,1,1
+9017,Fashion,1870,1857,1857
+9017,Phones and Accessories,5,5,5
+9018,Fashion,1795,1781,1781
+9018,Phones and Accessories,5,5,5
+9018,Groceries,2,2,2
+9019,Fashion,1820,1804,1804
+9019,Phones and Accessories,4,4,4
+9019,Groceries,2,2,2
+9020,Fashion,1873,1858,1858
+9020,Phones and Accessories,4,4,4
+9021,Groceries,1943,1930,1930
+9021,Phones and Accessories,5,5,5
+9022,Groceries,1869,1858,1858
+9022,Fashion,4,4,4
+9022,Phones and Accessories,3,3,3
+9023,Groceries,1900,1882,1882
+9023,Phones and Accessories,10,8,8
+9023,Fashion,1,1,1
+9024,Groceries,1820,1807,1807
+9024,Phones and Accessories,4,4,4
+9025,Groceries,1713,1698,1698
+9025,Phones and Accessories,4,4,4
+9025,Fashion,3,3,3
+9026,Groceries,1842,1829,1829
+9026,Phones and Accessories,4,4,4
+9026,Fashion,2,2,2

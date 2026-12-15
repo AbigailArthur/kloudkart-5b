@@ -1,0 +1,2 @@
+count(1),"sum((substr(event_time_text, 1, 2) > 12))"
+174,174

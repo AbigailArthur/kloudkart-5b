@@ -1,0 +1,2 @@
+rows_written_by_generator,files_written,files_read,data_lines_read_from_them,files_with_other_count,header_mismatches,extra_column_mismatches,files_not_in_record
+31657,400,400,31657,0,0,0,200

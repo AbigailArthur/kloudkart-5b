@@ -1,0 +1,367 @@
+{
+  "cohort": "cohort_1",
+  "batches": 60,
+  "rows": 11527,
+  "files": [
+    {
+      "file": "events_000002_20261215T105103.csv",
+      "rows": 206,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000003_20261215T105103.csv",
+      "rows": 148,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000004_20261215T105103.csv",
+      "rows": 188,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000005_20261215T105103.csv",
+      "rows": 201,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000006_20261215T105103.csv",
+      "rows": 246,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000007_20261215T105103.csv",
+      "rows": 230,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000008_20261215T105103.csv",
+      "rows": 144,
+      "header": false,
+      "extra_column": false
+    },
+    {
+      "file": "events_000009_20261215T105103.csv",
+      "rows": 215,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000010_20261215T105103.csv",
+      "rows": 261,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000011_20261215T105104.csv",
+      "rows": 160,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000012_20261215T105104.csv",
+      "rows": 206,
+      "header": true,
+      "extra_column": true
+    },
+    {
+      "file": "events_000013_20261215T105104.csv",
+      "rows": 200,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000014_20261215T105104.csv",
+      "rows": 233,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000015_20261215T105104.csv",
+      "rows": 238,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000016_20261215T105104.csv",
+      "rows": 202,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000017_20261215T105104.csv",
+      "rows": 184,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000018_20261215T105104.csv",
+      "rows": 203,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000019_20261215T105104.csv",
+      "rows": 156,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000020_20261215T105104.csv",
+      "rows": 124,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000021_20261215T105104.csv",
+      "rows": 224,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000022_20261215T105104.csv",
+      "rows": 129,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000023_20261215T105104.csv",
+      "rows": 234,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000024_20261215T105104.csv",
+      "rows": 167,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000025_20261215T105104.csv",
+      "rows": 192,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000026_20261215T105104.csv",
+      "rows": 229,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000027_20261215T105104.csv",
+      "rows": 246,
+      "header": false,
+      "extra_column": false
+    },
+    {
+      "file": "events_000028_20261215T105104.csv",
+      "rows": 223,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000029_20261215T105104.csv",
+      "rows": 136,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000030_20261215T105104.csv",
+      "rows": 188,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000031_20261215T105104.csv",
+      "rows": 134,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000032_20261215T105104.csv",
+      "rows": 241,
+      "header": true,
+      "extra_column": true
+    },
+    {
+      "file": "events_000033_20261215T105104.csv",
+      "rows": 189,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000034_20261215T105104.csv",
+      "rows": 119,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000035_20261215T105104.csv",
+      "rows": 209,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000036_20261215T105104.csv",
+      "rows": 111,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000037_20261215T105104.csv",
+      "rows": 183,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000038_20261215T105104.csv",
+      "rows": 106,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000039_20261215T105104.csv",
+      "rows": 169,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000040_20261215T105104.csv",
+      "rows": 212,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000041_20261215T105104.csv",
+      "rows": 168,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000042_20261215T105104.csv",
+      "rows": 207,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000043_20261215T105104.csv",
+      "rows": 214,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000044_20261215T105105.csv",
+      "rows": 274,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000045_20261215T105105.csv",
+      "rows": 212,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000046_20261215T105105.csv",
+      "rows": 203,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000047_20261215T105105.csv",
+      "rows": 233,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000048_20261215T105105.csv",
+      "rows": 211,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000049_20261215T105105.csv",
+      "rows": 140,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000050_20261215T105105.csv",
+      "rows": 255,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000051_20261215T105105.csv",
+      "rows": 104,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000052_20261215T105105.csv",
+      "rows": 261,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000053_20261215T105105.csv",
+      "rows": 155,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000054_20261215T105105.csv",
+      "rows": 213,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000055_20261215T105105.csv",
+      "rows": 160,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000056_20261215T105105.csv",
+      "rows": 198,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000057_20261215T105105.csv",
+      "rows": 183,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000058_20261215T105105.csv",
+      "rows": 192,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000059_20261215T105105.csv",
+      "rows": 261,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000060_20261215T105105.csv",
+      "rows": 92,
+      "header": true,
+      "extra_column": false
+    },
+    {
+      "file": "events_000061_20261215T105105.csv",
+      "rows": 205,
+      "header": true,
+      "extra_column": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+product_id,category,count,with_usable_price,at_products_usual_price
+9001,Phones and Accessories,391,389,389
+9001,Groceries,1,1,1
+9005,Phones and Accessories,513,511,511
+9005,Fashion,1,1,1
+9006,Phones and Accessories,496,494,494
+9006,Groceries,1,1,1
+9007,Phones and Accessories,458,455,455
+9007,Groceries,2,2,2
+9008,Phones and Accessories,473,467,467
+9008,Groceries,1,1,1
+9009,Appliances,460,456,456
+9009,Phones and Accessories,1,1,1
+9010,Appliances,422,418,418
+9010,Phones and Accessories,3,3,3
+9010,Fashion,1,1,1
+9011,Appliances,426,426,426
+9011,Phones and Accessories,1,1,1
+9012,Appliances,467,461,461
+9012,Fashion,2,2,2
+9013,Appliances,366,365,365
+9013,Phones and Accessories,1,1,1
+9014,Appliances,389,384,384
+9014,Phones and Accessories,1,1,1
+9016,Fashion,386,383,383
+9016,Groceries,1,1,1
+9016,Phones and Accessories,1,1,1
+9017,Fashion,377,370,370
+9017,Groceries,1,1,1
+9018,Fashion,388,384,384
+9018,Phones and Accessories,1,1,1
+9019,Fashion,439,437,437
+9019,Phones and Accessories,3,3,3
+9020,Fashion,441,437,437
+9020,Phones and Accessories,2,2,2
+9021,Groceries,413,412,412
+9021,Phones and Accessories,2,2,2
+9021,Fashion,1,1,1
+9022,Groceries,472,470,470
+9022,Phones and Accessories,1,1,1
+9023,Groceries,446,436,436
+9023,Fashion,2,2,2
+9023,Phones and Accessories,1,1,1
+9024,Groceries,421,416,416
+9024,Phones and Accessories,4,4,4
+9024,Fashion,2,2,2
+9025,Groceries,420,418,418
+9025,Phones and Accessories,1,1,1
+9026,Groceries,445,442,442
+9026,Phones and Accessories,1,1,1

@@ -1,0 +1,8 @@
+item,value
+recording,landing/profile/flash
+truth_file,truth_flash.json
+run_at,2026-12-15T13:21:39
+exit_code,0
+wall_clock_seconds,41.9
+cpus,2
+memory_gb,4

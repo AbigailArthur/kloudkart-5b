@@ -1,0 +1,4 @@
+group,ids,rows,min(product_id),max(product_id),max(categories),max(ghs_prices)
+seen 20+ times,26,11427,9001,9026,3,1
+missing,1,68,(null),(null),4,23
+seen fewer,32,32,50046,59940,1,1

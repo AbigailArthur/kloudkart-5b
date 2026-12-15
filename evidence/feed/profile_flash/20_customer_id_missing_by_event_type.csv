@@ -1,0 +1,5 @@
+event_type,count(1),"round((avg((customer_id IS NULL)) * 100), 1)"
+(null),9,77.8
+cart_add,1525,41.5
+purchase,352,34.1
+view,9641,41.4

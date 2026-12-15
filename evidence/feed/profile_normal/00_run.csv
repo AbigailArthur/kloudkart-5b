@@ -1,0 +1,8 @@
+item,value
+recording,landing/profile/normal
+truth_file,truth_normal.json
+run_at,2026-12-15T13:20:57
+exit_code,0
+wall_clock_seconds,64.7
+cpus,2
+memory_gb,4

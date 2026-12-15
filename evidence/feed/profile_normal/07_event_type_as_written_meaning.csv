@@ -1,0 +1,13 @@
+event_type_text,event_type,count
+view,view,19790
+product_view,view,6786
+View,view,6754
+PAGE_VIEW,view,6724
+add_to_cart,cart_add,3675
+cart_add,cart_add,1329
+AddToCart,cart_add,1230
+purchase,purchase,710
+PURCHASE,purchase,220
+Purchase,purchase,210
+checkout,purchase,199
+(null),(null),48
