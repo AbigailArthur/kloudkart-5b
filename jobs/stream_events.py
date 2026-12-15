@@ -1,7 +1,7 @@
 """Live shopper activity: stream every feed file that lands into PostgreSQL.
 
     spark-submit /opt/kloudkart/jobs/stream_events.py [--source DIR] [--checkpoint DIR]
-        [--max-files 50] [--trigger-seconds 2] [--once]
+        [--archive DIR] [--max-files 50] [--trigger-seconds 2] [--once]
 
 Each micro-batch is cleaned by the rules in kloudkart.feed (data_findings.md)
 and stored by kloudkart.sink in one transaction. Spark keeps no counting
@@ -10,7 +10,11 @@ mid-batch is safe (the batch rolls back and runs again); deleting the
 checkpoint is safe too (every file is read again, every event is already
 stored, nothing is counted twice).
 
---once reads what is in the folder now and stops (tests and backfills).
+A file whose batch is committed is moved to --archive (default
+landing/archive), so each trigger lists only new files (ADR 0004).
+
+--once reads what is in the folder now and stops (tests and backfills); it
+never moves files.
 """
 
 from __future__ import annotations
@@ -21,16 +25,35 @@ import os
 import time
 
 from pyspark.sql import functions as F
+from pyspark.sql.streaming import StreamingQueryListener
 
 from kloudkart import feed, settings, sink
 
 UTC_TEXT = "yyyy-MM-dd HH:mm:ss.SSSSSSXXX"     # session time zone is UTC: ends in Z
 
 
+class ProgressLog(StreamingQueryListener):
+    """One JSON line per batch with data: where Spark's time went (durationMs:
+    latestOffset = listing, walCommit/commitOffsets = checkpoint writes,
+    addBatch = cleaning + our sink)."""
+
+    def onQueryStarted(self, event): pass
+
+    def onQueryProgress(self, event):
+        p = event.progress
+        if p.numInputRows:
+            print(json.dumps({"progress": p.batchId, "rows": p.numInputRows, "ms": p.durationMs}), flush=True)
+
+    def onQueryIdle(self, event): pass
+
+    def onQueryTerminated(self, event): pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default=os.path.join(settings.LANDING_DIR, "live"))
     parser.add_argument("--checkpoint", default=os.path.join(settings.CHECKPOINT_DIR, "stream_events"))
+    parser.add_argument("--archive", default=os.path.join(settings.LANDING_DIR, "archive"))
     parser.add_argument("--max-files", type=int, default=50)
     parser.add_argument("--trigger-seconds", type=int, default=2)
     parser.add_argument("--once", action="store_true")
@@ -42,9 +65,12 @@ def main() -> None:
 
     spark = settings.spark_session("stream-events")
     spark.sparkContext.setLogLevel("WARN")
+    spark.streams.addListener(ProgressLog())
     os.makedirs(args.source, exist_ok=True)
 
-    lines = feed.classify(feed.read_lines(spark, args.source, streaming=True, max_files=args.max_files))
+    archive = None if args.once else args.archive
+    lines = feed.classify(feed.read_lines(spark, args.source, streaming=True,
+                                          max_files=args.max_files, archive_dir=archive))
     timestamps = {"landed_at", "event_time"}
     rows = lines.select(*[F.date_format(c, UTC_TEXT).alias(c) if c in timestamps else F.col(c)
                           for c in sink.LINE_COLUMNS])
@@ -70,7 +96,7 @@ def main() -> None:
               .option("checkpointLocation", args.checkpoint))
     writer = (writer.trigger(availableNow=True) if args.once
               else writer.trigger(processingTime=f"{args.trigger_seconds} seconds"))
-    print(f"reading {args.source}, checkpoint {args.checkpoint}", flush=True)
+    print(f"reading {args.source}, checkpoint {args.checkpoint}, archive {archive}", flush=True)
     writer.start().awaitTermination()
 
 

@@ -52,13 +52,17 @@ EPOCH_MILLIS = "^[0-9]{13}$"
 
 
 def read_lines(spark: SparkSession, folder: str, streaming: bool = False,
-               max_files: int | None = None) -> DataFrame:
+               max_files: int | None = None, archive_dir: str | None = None) -> DataFrame:
     """Every line of every events_*.csv in `folder`, with the file it came from
-    and when that file landed. Hidden .partial files are never read."""
+    and when that file landed. Hidden .partial files are never read.
+    Streaming with `archive_dir`: once a file's batch is committed, Spark moves
+    the file there, so each trigger lists only files not yet read (ADR 0004)."""
     reader = spark.readStream if streaming else spark.read
     reader = reader.format("text").option("pathGlobFilter", "events_*.csv")
     if streaming and max_files:
         reader = reader.option("maxFilesPerTrigger", max_files)
+    if streaming and archive_dir:
+        reader = reader.option("cleanSource", "archive").option("sourceArchiveDir", archive_dir)
     return (reader.load(folder)
             .select(F.col("_metadata.file_name").alias("file_name"),
                     F.col("_metadata.file_modification_time").alias("landed_at"),

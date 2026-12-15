@@ -1,0 +1,13 @@
+# Local addition to the provided docker-compose.yml; docker compose merges it
+# automatically. Spark's streaming checkpoint lives on a Docker volume instead
+# of the folder shared from Windows: listing a checkpoint folder there is about
+# 80 times slower and Spark lists it on every trigger (ADR 0004).
+services:
+  spark:
+    environment:
+      CHECKPOINT_DIR: /opt/kloudkart/state
+    volumes:
+      - spark_state:/opt/kloudkart/state
+
+volumes:
+  spark_state:

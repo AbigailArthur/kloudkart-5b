@@ -1,0 +1,9 @@
+part of the trigger (ms),q1 median,q1 max,q2 median,q2 max,q3 median,q3 max,q4 median,q4 max
+triggerExecution,1984,12693,1428,4580,1267,6269,6922,9056
+latestOffset,431,1006,340,2669,294,4568,5772,7808
+getBatch,102,204,88,304,86,270,109,303
+queryPlanning,89,1668,48,91,43,98,50,79
+addBatch,509,9299,309,492,254,555,329,540
+walCommit,374,870,322,905,263,667,311,597
+commitOffsets,333,769,280,421,243,723,287,597
+batches with data,148

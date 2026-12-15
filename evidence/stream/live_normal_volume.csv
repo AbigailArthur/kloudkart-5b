@@ -1,0 +1,32 @@
+item,value
+ledger: files,200
+ledger: data lines,15639
+ledger: new events,15440
+ledger: repeats,183
+ledger: quarantined,16
+ledger: micro-batches,196
+event: rows,15440
+event: purchases,443
+scoreboard: events (must equal event rows),15440
+scoreboard: purchases,443
+event: category_conflicts_catalogue,57
+event: usable price on a catalogue product,15208
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,16
+freshness: files measured,200
+freshness: median seconds landed to queryable,1.63
+freshness: 95th percentile seconds,2.57
+freshness: max seconds,15.75
+freshness: files over 30 seconds,0
+listing: files still in landing/live,1
+listing: files archived,199
+listing: falling-behind warnings in the job log,3
+generator: rows written,15639
+generator: batches,200
+run: generator minutes,10
+run: generator interval seconds,3
+run: wall clock seconds,603.2
+run: host clock minus database clock ms,-575
+run: checkpoint,docker volume spark_state
+run: cpus,2
+run: memory gb,4
