@@ -1,0 +1,20 @@
+item,value
+scoreboard: events (must equal event rows),31292
+scoreboard: purchases,882
+quarantine: distinct lines per file,48
+ledger: quarantined,48
+ledger: repeats,16335
+ledger: new events,31292
+ledger: data lines,47675
+ledger: files,600
+ledger: micro-batches,12
+event: rows,31292
+event: usable price on a catalogue product,30846
+event: category_conflicts_catalogue,109
+event: purchases,882
+event: ... of which not the catalogue price,0
+run: exit code,0
+run: wall clock seconds,158.5
+run: cpus,2
+run: memory gb,4
+run: source,landing/profile/normal (--once)
