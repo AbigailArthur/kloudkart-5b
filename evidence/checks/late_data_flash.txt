@@ -1,0 +1,39 @@
+# Late-data check on the flash-sale live run (evidence/stream/live_flash.csv)
+
+1. Late events stored, by how late
+  lateness   | events | purchases |  least_late  |     most_late      
+-------------+--------+-----------+--------------+--------------------
+ a: 2-30 min |    595 |        18 | 00:02:00.004 | 00:24:00.96
+ c: 2-32 h   |     69 |         2 | 02:00:00.144 | 1 day 06:00:00.794
+(2 rows)
+
+2. Minutes that received late events: scoreboard rebuilt after the minute ended, and exact
+ minutes_with_late_events | scoreboard_rows_in_them | rows_rebuilt_after_the_minute | mismatches 
+--------------------------+-------------------------+-------------------------------+------------
+                       82 |                     274 |                           274 |          0
+(1 row)
+
+3. Late events that crossed midnight: counted on the day they happened
+ happened_on | landed_on  | events | purchases 
+-------------+------------+--------+-----------
+ 2026-12-15  | 2026-12-16 |     59 |         2
+(1 row)
+
+    day     |        category        | purchases | is_final 
+------------+------------------------+-----------+----------
+ 2026-12-15 | Fashion                |         1 | f
+ 2026-12-15 | Phones and Accessories |         1 | f
+ 2026-12-16 | Appliances             |       112 | f
+ 2026-12-16 | Fashion                |       139 | f
+ 2026-12-16 | Groceries              |       107 | f
+ 2026-12-16 | Phones and Accessories |       193 | f
+(6 rows)
+
+4. What a Spark watermark would have dropped instead (ADR 0001)
+ watermark | events_dropped | purchases_dropped 
+-----------+----------------+-------------------
+ 00:10:00  |            455 |                12
+ 01:00:00  |             69 |                 2
+ 24:00:00  |             17 |                 0
+(3 rows)
+
