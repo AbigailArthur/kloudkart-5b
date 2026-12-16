@@ -6,6 +6,7 @@ Operate the live shopper-activity pipeline from Windows PowerShell 5.1.
     .\ops.ps1 status                job, last commit, files waiting, today's totals
     .\ops.ps1 monitor [-Minutes 0]  freshness alert by mail to Mailpit (0 = run until Ctrl+C)
     .\ops.ps1 reconcile             re-read every landed file and store whatever is missing
+    .\ops.ps1 carts                 cart-to-purchase rate per category, last 15 min vs 3 h (ADR 0008)
 
 Freshness: a file is waiting from the moment it lands until its batch commits.
 The alert fires when the oldest waiting file is older than -ThresholdSeconds
@@ -19,7 +20,7 @@ event_id), so it is safe at any time, also while the job runs; the new events
 it reports are what the live job had missed (data_findings.md problem 16).
 #>
 param(
-    [Parameter(Mandatory = $true)][ValidateSet('start', 'stop', 'status', 'monitor', 'reconcile')][string]$Command,
+    [Parameter(Mandatory = $true)][ValidateSet('start', 'stop', 'status', 'monitor', 'reconcile', 'carts')][string]$Command,
     [int]$ThresholdSeconds = 30,
     [int]$IntervalSeconds = 5,
     [int]$RepeatMinutes = 10,
@@ -108,6 +109,10 @@ switch ($Command) {
         if (-not $ids) { 'reconcile: no files to read'; break }
         Sql ("SELECT 'reconcile: ' || count(DISTINCT file_name) || ' files re-read, ' || coalesce(sum(data_lines), 0) || ' lines, ' || " +
              "coalesce(sum(events_new), 0) || ' events were missing and are now stored' FROM ingest_ledger WHERE query_id IN (" + ($ids -join ',') + ');')
+    }
+    'carts' {
+        'Carts and purchases per category: the last 15 whole minutes against the 3 hours before (ADR 0008)'
+        'SELECT * FROM cart_signal();' | docker compose exec -T db sh -c "psql -q $db"
     }
     'monitor' {
         $ui = Setting 'MAILPIT_UI_PORT' '8025'

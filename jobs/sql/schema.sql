@@ -123,6 +123,39 @@ LANGUAGE sql AS $$
     SELECT cardinality(minutes);
 $$;
 
+-- Live cart-to-purchase signal per category (ADR 0008). Read from the scoreboard, so repeats and late
+-- events are already handled. Whole minutes only: the minute in progress is still filling.
+CREATE OR REPLACE FUNCTION cart_signal(as_of timestamptz DEFAULT now(),
+                                       recent_window interval DEFAULT '15 minutes',
+                                       normal_window interval DEFAULT '3 hours',
+                                       min_carts integer DEFAULT 100)
+RETURNS TABLE (category text, carts bigint, purchases bigint, pct numeric,
+               normal_carts bigint, normal_purchases bigint, normal_pct numeric, signal text)
+LANGUAGE sql STABLE AS $$
+    WITH edge AS (SELECT date_trunc('minute', as_of) AS e),
+    w AS (
+        SELECT m.category,
+               sum(m.events) FILTER (WHERE m.event_type = 'cart_add' AND m.minute >= e - recent_window) AS carts,
+               sum(m.events) FILTER (WHERE m.event_type = 'purchase' AND m.minute >= e - recent_window) AS purchases,
+               sum(m.events) FILTER (WHERE m.event_type = 'cart_add' AND m.minute < e - recent_window) AS normal_carts,
+               sum(m.events) FILTER (WHERE m.event_type = 'purchase' AND m.minute < e - recent_window) AS normal_purchases
+        FROM minute_activity m, edge
+        WHERE m.minute >= e - recent_window - normal_window AND m.minute < e
+          AND m.event_type IN ('cart_add', 'purchase')
+        GROUP BY m.category),
+    c AS (
+        SELECT k.category, coalesce(w.carts, 0) AS carts, coalesce(w.purchases, 0) AS purchases,
+               coalesce(w.normal_carts, 0) AS normal_carts, coalesce(w.normal_purchases, 0) AS normal_purchases
+        FROM (SELECT p.category FROM product p UNION SELECT w.category FROM w) k
+        LEFT JOIN w ON w.category = k.category)
+    SELECT c.category, c.carts, c.purchases, round(100.0 * c.purchases / nullif(c.carts, 0), 1),
+           c.normal_carts, c.normal_purchases, round(100.0 * c.normal_purchases / nullif(c.normal_carts, 0), 1),
+           CASE WHEN c.carts < min_carts THEN 'too few carts'
+                WHEN c.normal_carts < min_carts THEN 'no normal yet'
+                WHEN c.purchases * c.normal_carts < 0.5 * c.normal_purchases * c.carts THEN 'LOW'
+                ELSE 'ok' END
+    FROM c ORDER BY c.category;
+$$;
 -- The contract for whoever queries these tables (read it with \d+ in psql).
 COMMENT ON TABLE product IS 'The 26 catalogue products of cohort_1 with category and GHS price; loaded by the job at every start from jobs/sql/products.sql.';
 COMMENT ON TABLE event IS 'Every shopper event exactly once: the first copy of each event_id in landing order, cleaned (data_findings.md).';
@@ -137,3 +170,4 @@ COMMENT ON TABLE ingest_ledger IS 'One row per file per micro-batch: data_lines 
 COMMENT ON TABLE minute_activity IS 'The scoreboard: events per UTC minute, category and type, rebuilt from event whenever the minute gets a new event; late events count in the minute they happened.';
 COMMENT ON VIEW daily_purchases IS 'Purchases per UTC day and category; is_final is true once the day ended more than 48 h ago, after which late events can no longer change it (ADR 0002).';
 COMMENT ON TABLE minute_activity_v2 IS 'Scoreboard v2 per UTC minute and category, with units and purchase value in GHS; rebuilt only by refresh_minute_activity_v2 (ADR 0006).';
+COMMENT ON FUNCTION cart_signal(timestamptz, interval, interval, integer) IS 'Live cart-to-purchase rate per category from the scoreboard: the last 15 whole minutes against the 3 hours before; LOW under half its normal, too few carts under 100 (ADR 0008).';

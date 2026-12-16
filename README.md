@@ -16,7 +16,7 @@ scoreboard that Nana's analyst can query, fresh within 30 seconds.
 | 5. Alert | Freshness alert to the mail catcher | Shown firing and clearing, without repeating every minute |
 | 6. Load test | `loadtest/`, ADR "Is Spark justified at this volume?" | Rate asked, rate achieved and latency per step, past 3x and a flash sale |
 | 7. Drills | `runbook.md`, `postmortem.md` | Both drills rehearsed; runbook followed cold |
-| 8. Improvement and memo | `improvement.md`, `memo_to_nana.md` | One page, no tool names, a plain yes or no on re-upload risk |
+| 8. Improvement and memo | ADR 0008 (`.\ops.ps1 carts`), `memo_to_nana.md` | One page, no tool names, a plain yes or no on re-upload risk |
 | 9. Stretch | Queue swap and its ADR | Same job on the topic, re-upload still exact |
 
 Quality gates applied at every stage: every number has its evidence file and
@@ -44,7 +44,7 @@ the order the work was done, not by the stages above; this is the mapping.
 | 5. Alert | done | 6322094 (labelled "Stage 4") | `ops.ps1 monitor`, ADR 0005, `evidence/ops/alert_test.txt` |
 | 6. Load test | done | 5bc4ba0, 71a6ce1 | `loadtest/results/load_test.csv`, ADR 0007 |
 | 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), and the stage 7 commit | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
-| 8. Improvement and memo | to do | | |
+| 8. Improvement and memo | improvement done; memo to write | the stage 8 commit | ADR 0008, `checks/cart_signal.sql`, `evidence/checks/cart_signal.txt` |
 | 9. Stretch | to do | | |
 
 ## Decisions (ADRs)
@@ -61,3 +61,4 @@ considered, the evidence and the cost if wrong.
 | [0005](docs/adr/0005-freshness-alert.md) | When does the freshness alert fire, who acts on it, and who restarts the job? |
 | [0006](docs/adr/0006-scoreboard-v2-switch-over.md) | How is a change to the scoreboard shipped without counting anything twice? |
 | [0007](docs/adr/0007-is-spark-justified.md) | Is Spark justified at this volume? |
+| [0008](docs/adr/0008-cart-signal.md) | How should the live cart-to-purchase signal be computed, and when should it say LOW? |
