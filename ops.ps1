@@ -7,6 +7,7 @@ Operate the live shopper-activity pipeline from Windows PowerShell 5.1.
     .\ops.ps1 monitor [-Minutes 0]  freshness alert by mail to Mailpit (0 = run until Ctrl+C)
     .\ops.ps1 reconcile             re-read every landed file and store whatever is missing
     .\ops.ps1 carts                 cart-to-purchase rate per category, last 15 min vs 3 h (ADR 0008)
+    .\ops.ps1 start -Kafka          the same job reading the shopper-events topic instead (ADR 0009)
 
 Freshness: a file is waiting from the moment it lands until its batch commits.
 The alert fires when the oldest waiting file is older than -ThresholdSeconds
@@ -21,6 +22,7 @@ it reports are what the live job had missed (data_findings.md problem 16).
 #>
 param(
     [Parameter(Mandatory = $true)][ValidateSet('start', 'stop', 'status', 'monitor', 'reconcile', 'carts')][string]$Command,
+    [switch]$Kafka,
     [int]$ThresholdSeconds = 30,
     [int]$IntervalSeconds = 5,
     [int]$RepeatMinutes = 10,
@@ -62,7 +64,9 @@ switch ($Command) {
         docker compose up -d db spark 2>$null
         if (JobPids) { 'already running'; break }
         $before = Starts
-        docker compose exec -d -e PYTHONPATH=/opt/kloudkart/jobs spark sh -c 'spark-submit /opt/kloudkart/jobs/stream_events.py >> /opt/kloudkart/checkpoints/stream_events.log 2>&1'
+        if ($Kafka) { docker compose --profile kafka up -d --wait redpanda 2>$null }
+        $mode = if ($Kafka) { ' --kafka' } else { '' }
+        docker compose exec -d -e PYTHONPATH=/opt/kloudkart/jobs spark sh -c "spark-submit /opt/kloudkart/jobs/stream_events.py$mode >> /opt/kloudkart/checkpoints/stream_events.log 2>&1"
         foreach ($i in 1..45) {
             Start-Sleep 2
             if ((Starts) -gt $before) { 'started'; return }

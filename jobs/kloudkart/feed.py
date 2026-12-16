@@ -71,6 +71,28 @@ def read_lines(spark: SparkSession, folder: str, streaming: bool = False,
             .filter(F.length("line") > 0))
 
 
+def read_topic(spark: SparkSession, bootstrap: str, topic: str) -> DataFrame:
+    """Every message on a Kafka-API topic, as the same three columns read_lines
+    gives, so everything after it is unchanged (ADR 0009). The generator sends
+    one row per message, with the name the file would have had in the
+    batch_file header; the message timestamp is when it was sent, the topic's
+    equivalent of a file landing. A message without that header is counted
+    under its topic and partition, never dropped."""
+    batch_file = F.try_element_at(F.filter("headers", lambda h: h["key"] == "batch_file"),
+                                  F.lit(1))["value"].cast("string")
+    return (spark.readStream.format("kafka")
+            .option("kafka.bootstrap.servers", bootstrap)
+            .option("subscribe", topic)
+            .option("startingOffsets", "earliest")
+            .option("includeHeaders", "true")
+            .load()
+            .select(F.coalesce(batch_file, F.format_string("%s-partition-%d", "topic", "partition"))
+                     .alias("file_name"),
+                    F.col("timestamp").alias("landed_at"),
+                    F.regexp_replace(F.col("value").cast("string"), "[\r\n]+$", "").alias("line"))
+            .filter(F.length("line") > 0))
+
+
 def _parse_time(text: Column) -> tuple[Column, Column]:
     """(timestamp, format name); both null when no known format fits."""
     parsed = [(name, F.try_to_timestamp(text, F.lit(fmt))) for name, fmt in TIME_FORMATS.items()]

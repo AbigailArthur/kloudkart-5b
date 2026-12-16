@@ -44,6 +44,7 @@ All measured with the Spark container at 2 CPU / 4 GB and PostgreSQL 16, on test
 | Drill 1 (job killed, cold) | Detected in 35 s, fresh again 62 s after the kill, 0 lost, 0 counted twice | `postmortem.md` |
 | Drill 2 (scoreboard change) | New scoreboard built alongside the old one and switched over: 123 keys, 0 mismatches | `evidence/drills/drill2_scoreboard_change.txt`, ADR 0006 |
 | Cart-to-purchase signal | Counts match the raw events in all 4 categories; LOW fires when purchases stop | `evidence/checks/cart_signal.txt`, ADR 0008 |
+| Same job on a topic (stretch) | Live: 4,718 messages, all reconciled; freshness median 2.30 s, p95 3.20 s. Re-upload of 30 files (2,291 lines) onto the topic: 0 new events | `evidence/kafka/kafka_run.txt`, ADR 0009 |
 
 ## Running it
 
@@ -73,6 +74,16 @@ Windows PowerShell 5.1, Docker Desktop, and Python 3 on the host for the feed ge
 
 8. Stop: `.\ops.ps1 stop`. A batch in flight rolls back; nothing is half-stored.
 
+Stretch, the same job on a Kafka topic (ADR 0009):
+
+1. Once: `pip install kafka-python==3.0.11`.
+2. `.\ops.ps1 stop`, then `.\ops.ps1 start -Kafka`. This also starts Redpanda. Then, once:
+   `docker compose exec redpanda rpk topic create shopper-events -p 3`.
+3. Feed it:
+   `python event_generator.py --cohort cohort_1 --sink kafka --bootstrap localhost:19092 --topic shopper-events`.
+
+The freshness alert and `reconcile` watch the folder only (ADR 0009).
+
 If something goes wrong, follow `runbook.md`. Never run `loadtest\run_load.ps1`
 or the drills against Nana's real data: they empty the tables.
 
@@ -82,10 +93,10 @@ or the drills against Nana's real data: they empty the tables.
 |---|---|
 | `jobs/` | `stream_events.py` (the streaming job), `kloudkart/` (settings, feed, sink), `sql/` (schema, catalogue, scoreboard v2 backfill), `profile_feed.py` (stage 1) |
 | `checks/` | `check_totals.sql`, `late_data.sql`, `scoreboard_v2.sql`, `cart_signal.sql` |
-| `docs/adr/` | The 8 decisions listed below |
+| `docs/adr/` | The 9 decisions listed below |
 | `evidence/` | Output of every run quoted anywhere: `feed/`, `stream/`, `ops/`, `drills/`, `checks/` |
 | `loadtest/` | `run_load.ps1` and `results/` |
-| `ops.ps1` | start, stop, status, monitor, reconcile, carts |
+| `ops.ps1` | start (`-Kafka` for the topic), stop, status, monitor, reconcile, carts |
 | `spark/` | The Spark container image |
 | `event_generator.py` | The course's feed generator |
 | Top level | `data_findings.md`, `latency_report.md`, `runbook.md`, `postmortem.md`, `memo_to_nana.md` |
@@ -106,7 +117,7 @@ the order the work was done, not by the stages above; this is the mapping.
 | 6. Load test | done | 5bc4ba0, 71a6ce1 | `loadtest/results/load_test.csv`, ADR 0007 |
 | 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), 335707c | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
 | 8. Improvement and memo | done | 52ec6b7, 67be914 | ADR 0008, `checks/cart_signal.sql`, `evidence/checks/cart_signal.txt`, `memo_to_nana.md` |
-| 9. Stretch | not started (optional) | | |
+| 9. Stretch | done | the stage 9 commit | ADR 0009, `evidence/kafka/kafka_run.txt`, `jobs/kloudkart/feed.py` (`read_topic`) |
 
 ## Decisions (ADRs)
 
@@ -123,3 +134,4 @@ considered, the evidence and the cost if wrong.
 | [0006](docs/adr/0006-scoreboard-v2-switch-over.md) | How is a change to the scoreboard shipped without counting anything twice? |
 | [0007](docs/adr/0007-is-spark-justified.md) | Is Spark justified at this volume? |
 | [0008](docs/adr/0008-cart-signal.md) | How should the live cart-to-purchase signal be computed, and when should it say LOW? |
+| [0009](docs/adr/0009-kafka-topic-source.md) | Can the same job read a Kafka topic instead of the folder, and does a re-upload stay exact? |

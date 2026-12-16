@@ -1,0 +1,55 @@
+# Stage 9: the same job on the shopper-events topic (3 partitions) - live run and re-upload, test data only (Spark 2 CPU / 4 GB, PostgreSQL 16, Redpanda 1 CPU / 1.5 GB)
+
+11:20:15 UTC  ops.ps1: Redpanda start added, now 17314644
+--- .\ops.ps1 start -Kafka
+started
+--- job log: how it started
+reading topic shopper-events on redpanda:9092, checkpoint /opt/kloudkart/state/stream_events_kafka, archive None
+11:20:43 UTC  live run: generator sending to the topic for 3 minutes
+11:23:50 UTC  live run: generator finished; messages on the topic (broker count): 4718
+11:23:50 UTC  live run: job caught up: True
+--- live run: ledger
+ files | ledger_rows | batches | lines | new  | repeats | quarantined 
+-------+-------------+---------+-------+------+---------+-------------
+    60 |          60 |      59 |  4718 | 4676 |      38 |           4
+(1 row)
+
+--- live run: landed (message sent) to queryable, per file per batch, seconds
+ n  | median | p95  | max  
+----+--------+------+------
+ 60 |   2.30 | 3.20 | 8.65
+(1 row)
+
+11:23:55 UTC  re-upload: 60 files regenerated with the same seed; data lines 4718 (must equal the live run's 4718 messages)
+11:24:09 UTC  re-upload: sent; messages on the topic now 7009
+11:24:11 UTC  re-upload: job caught up: True
+--- re-upload: what the replayed lines became
+ files | lines | new | repeats | quarantined 
+-------+-------+-----+---------+-------------
+    30 |  2291 |   0 |    2289 |           2
+(1 row)
+
+11:24:12 UTC  stored events: 4676 after the live run, 4676 after the re-upload (must be equal)
+--- checks\check_totals.sql, against the broker count
+topic messages (broker),7009
+item,value
+ledger: files,90
+ledger: query runs (checkpoints),1
+ledger: micro-batches,67
+ledger: data lines,7009
+ledger: new events,4676
+ledger: repeats,2327
+ledger: quarantined,6
+event: rows,4676
+event: purchases,127
+scoreboard: events (must equal event rows),4676
+scoreboard: purchases,127
+event: category_conflicts_catalogue,22
+event: usable price on a catalogue product,4604
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,6
+--- generator: last lines (live, then replay)
+60 file(s), 4718 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+  events_000060_20261216T112354.csv  ->  topic shopper-events (56 messages)
+  events_000061_20261216T112354.csv  ->  topic shopper-events (50 messages)

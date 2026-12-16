@@ -2,6 +2,7 @@
 
     spark-submit /opt/kloudkart/jobs/stream_events.py [--source DIR] [--checkpoint DIR]
         [--archive DIR] [--max-files 50] [--trigger-seconds 2] [--once]
+        [--kafka [--topic shopper-events]]
 
 Each micro-batch is cleaned by the rules in kloudkart.feed (data_findings.md)
 and stored by kloudkart.sink in one transaction. Spark keeps no counting
@@ -15,6 +16,11 @@ landing/archive), so each trigger lists only new files (ADR 0004).
 
 --once reads what is in the folder now and stops (tests and backfills); it
 never moves files.
+
+--kafka reads the topic (KAFKA_BOOTSTRAP, default redpanda:9092) instead of
+the folder, from its first message, with its own checkpoint
+(stream_events_kafka). Each message becomes a line with the file name it would
+have had, so cleaning, the sink and the ledger are the same (ADR 0009).
 """
 
 from __future__ import annotations
@@ -52,12 +58,17 @@ class ProgressLog(StreamingQueryListener):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default=os.path.join(settings.LANDING_DIR, "live"))
-    parser.add_argument("--checkpoint", default=os.path.join(settings.CHECKPOINT_DIR, "stream_events"))
+    parser.add_argument("--checkpoint")
     parser.add_argument("--archive", default=os.path.join(settings.LANDING_DIR, "archive"))
     parser.add_argument("--max-files", type=int, default=50)
     parser.add_argument("--trigger-seconds", type=int, default=2)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--kafka", action="store_true")
+    parser.add_argument("--topic", default="shopper-events")
     args = parser.parse_args()
+    if args.checkpoint is None:
+        args.checkpoint = os.path.join(settings.CHECKPOINT_DIR,
+                                       "stream_events_kafka" if args.kafka else "stream_events")
 
     with sink.connect() as conn:
         if sink.apply_schema(conn) == 0:
@@ -66,11 +77,16 @@ def main() -> None:
     spark = settings.spark_session("stream-events")
     spark.sparkContext.setLogLevel("WARN")
     spark.streams.addListener(ProgressLog())
-    os.makedirs(args.source, exist_ok=True)
-
-    archive = None if args.once else args.archive
-    lines = feed.classify(feed.read_lines(spark, args.source, streaming=True,
-                                          max_files=args.max_files, archive_dir=archive))
+    archive = None if args.once or args.kafka else args.archive
+    if args.kafka:
+        bootstrap = os.environ.get("KAFKA_BOOTSTRAP", "redpanda:9092")
+        source = f"topic {args.topic} on {bootstrap}"
+        lines = feed.classify(feed.read_topic(spark, bootstrap, args.topic))
+    else:
+        os.makedirs(args.source, exist_ok=True)
+        source = args.source
+        lines = feed.classify(feed.read_lines(spark, args.source, streaming=True,
+                                              max_files=args.max_files, archive_dir=archive))
     timestamps = {"landed_at", "event_time"}
     rows = lines.select(*[F.date_format(c, UTC_TEXT).alias(c) if c in timestamps else F.col(c)
                           for c in sink.LINE_COLUMNS])
@@ -96,7 +112,7 @@ def main() -> None:
               .option("checkpointLocation", args.checkpoint))
     writer = (writer.trigger(availableNow=True) if args.once
               else writer.trigger(processingTime=f"{args.trigger_seconds} seconds"))
-    print(f"reading {args.source}, checkpoint {args.checkpoint}, archive {archive}", flush=True)
+    print(f"reading {source}, checkpoint {args.checkpoint}, archive {archive}", flush=True)
     writer.start().awaitTermination()
 
 
