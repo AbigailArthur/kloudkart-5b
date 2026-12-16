@@ -1,7 +1,9 @@
-# ADR 0001: No counting state in Spark; each micro-batch is one database transaction
+# ADR 0001: How we write to PostgreSQL, and why raw events and scoreboard counts are duplicate-safe
 
-- Status: accepted, 2026-12-15
+- Status: accepted, 2026-12-15 (failure evidence added 2026-12-16)
 - Author: Abigail Arthur
+- Answers: how the job writes to PostgreSQL; how raw events and the
+  scoreboard's counts stay duplicate-safe. Late data: see also ADR 0002.
 
 ## Context
 
@@ -57,6 +59,17 @@ figures (data_findings.md section 4); ledger 47,675 = 31,292 + 16,335 + 48;
 scoreboard total equals the event count; the four batches holding only
 re-uploaded files add 0 events. 158.5 s for 600 files on 2 CPU / 4 GB,
 2-3 s per 50-file batch after start-up.
+
+Later runs prove the same under failure (README stage 3):
+
+- Killed inside an open batch transaction (SIGKILL): nothing was stored, and
+  after a restart the same batch ran again; totals match the generator exactly
+  (`evidence/drills/drill1_kill_mid_batch.txt`).
+- Checkpoint deleted and every file read a second time: 0 new events, and the
+  fingerprints of every event id and of the whole scoreboard are unchanged
+  (`evidence/checks/checkpoint_loss.txt`).
+- Events up to 30 h late: all counted in the minute they happened, 0
+  scoreboard mismatches (`evidence/checks/late_data_flash.txt`).
 
 ## Cost if wrong
 

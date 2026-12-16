@@ -16,30 +16,36 @@ A reference such as **N17** means table 17 of the normal profile
 (`profile_normal/17_*.csv`); **F17** the same table for the flash sale. Run
 details are in table 00 of each folder.
 
-Handling marked in `feed.py` is already code (parsing and cleaning rules). The
-rest (dedupe, ledger, scoreboard, reference table, monitor, reconcile) is built
-in stage 2, as described in the decisions.
+Parsing and cleaning rules are in `jobs/kloudkart/feed.py`; storing, dedupe,
+the ledger and the scoreboard in `jobs/kloudkart/sink.py` and `jobs/sql/`; the
+freshness monitor and the reconcile command in `ops.ps1`. The decisions behind
+them are in `docs/adr/`.
 
 ## 1. Problems ranked by danger to the numbers
 
-| # | Problem | Size (normal) | If uncaught | Handling |
-| --- | --- | --- | --- | --- |
-| 1 | Whole files re-uploaded under new names | 200 files, 16,018 rows | Every count about 51% too high | Exact dedupe on `event_id` against all history |
-| 2 | Prices in pesewas (`GHp`) | 544 rows | Those prices 100 times too high | Divide by 100, flag `price_in_pesewas` |
-| 3 | Event type spelled 10 ways | 629 of 1,339 purchase lines not spelled `purchase` | Purchases about 47% too low | Map all 10 spellings to 3 types |
-| 4 | Events arriving up to 30 hours late | 124 events 3-30 h late | A windowed job drops them; daily purchases short of Finance | Recalculate from raw events; day final after 48 h |
-| 5 | Repeated `event_id`s, some on different content | 333 repeats in the originals; 107 ids reused | Double counting; or a row replaced by its copy | Keep the first copy in landing order |
-| 6 | Unusable prices | 339 events | Parse error stops the job, or price read wrongly | Price set aside, event kept, flag `unusable_price` |
-| 7 | Quantity 0 or negative | 268 rows (14 purchases) | Units and value reduced by negative rows | Quantity set aside, flag `invalid_quantity` |
-| 8 | Category label wrong for the product | 165 rows on 23 of 26 products | Category totals shifted by up to 0.8% per product | Category from the product reference table |
-| 9 | Rows cut short | 118 rows | Shifted or missing fields; job error | Under 7 fields quarantined (48); others kept (70) |
-| 10 | Four time formats, 130 unreadable times | 9,561 non-standard, 130 unreadable | Events in the wrong minute or day, or lost | Four explicit formats; unreadable time estimated from landing |
-| 11 | Category spelled several ways | 242 rows | Extra categories in the scoreboard | Normalised to 4 categories |
-| 12 | Unknown or missing product ids | 143 rows on 95 ids; 211 rows with none | Lost if joined to the catalogue with an inner join | Kept, counted by category, flagged |
-| 13 | City with a wrong region suffix | 110 rows | Extra cities in any city breakdown | Suffix stripped, flag `city_with_region` |
-| 14 | Files without a header; files with an extra column | 11 without header; 10 with `ab_variant` (806 rows) | First row eaten as a header; 13-field rows rejected | Header detected per line; columns read by position, extra column kept |
-| 15 | Missing session id | 184 rows | Session counts slightly low | Kept, flag `missing_session` |
-| 16 | File copied in place (not renamed) | 2% of files, by the generator's design | A half-written file read once, rows missed | Ledger vs landed files; reconcile command re-reads and inserts what is missing |
+| # | Category | Problem | Size (normal) | If uncaught | Handling |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Duplication | Whole files re-uploaded under new names | 200 files, 16,018 rows | Every count about 51% too high | Exact dedupe on `event_id` against all history |
+| 2 | Units | Prices in pesewas (`GHp`) | 544 rows | Those prices 100 times too high | Divide by 100, flag `price_in_pesewas` |
+| 3 | Inconsistent codes | Event type spelled 10 ways | 629 of 1,339 purchase lines not spelled `purchase` | Purchases about 47% too low | Map all 10 spellings to 3 types |
+| 4 | Timeliness | Events arriving up to 30 hours late | 124 events 3-30 h late | A windowed job drops them; daily purchases short of Finance | Recalculate from raw events; day final after 48 h |
+| 5 | Duplication | Repeated `event_id`s, some on different content | 333 repeats in the originals; 107 ids reused | Double counting; or a row replaced by its copy | Keep the first copy in landing order |
+| 6 | Invalid values | Unusable prices | 339 events | Parse error stops the job, or price read wrongly | Price set aside, event kept, flag `unusable_price` |
+| 7 | Invalid values | Quantity 0 or negative | 268 rows (14 purchases) | Units and value reduced by negative rows | Quantity set aside, flag `invalid_quantity` |
+| 8 | Reference integrity | Category label wrong for the product | 165 rows on 23 of 26 products | Category totals shifted by up to 0.8% per product | Category from the product reference table |
+| 9 | Structure | Rows cut short | 118 rows | Shifted or missing fields; job error | Under 7 fields quarantined (48); others kept (70) |
+| 10 | Format | Four time formats, 130 unreadable times | 9,561 non-standard, 130 unreadable | Events in the wrong minute or day, or lost | Four explicit formats; unreadable time estimated from landing |
+| 11 | Inconsistent codes | Category spelled several ways | 242 rows | Extra categories in the scoreboard | Normalised to 4 categories |
+| 12 | Reference integrity | Unknown or missing product ids | 143 rows on 95 ids; 211 rows with none | Lost if joined to the catalogue with an inner join | Kept, counted by category, flagged |
+| 13 | Inconsistent codes | City with a wrong region suffix | 110 rows | Extra cities in any city breakdown | Suffix stripped, flag `city_with_region` |
+| 14 | Structure | Files without a header; files with an extra column | 11 without header; 10 with `ab_variant` (806 rows) | First row eaten as a header; 13-field rows rejected | Header detected per line; columns read by position, extra column kept |
+| 15 | Completeness | Missing session id | 184 rows | Session counts slightly low | Kept, flag `missing_session` |
+| 16 | Delivery | File copied in place (not renamed) | 2% of files, by the generator's design | A half-written file read once, rows missed | Ledger per file; `ops.ps1 reconcile` re-reads every file and stores what is missing |
+
+Categories: duplication (1, 5), timeliness (4), units (2), invalid values
+(6, 7), inconsistent codes (3, 11, 13), format (10), structure (9, 14),
+reference integrity (8, 12), completeness (15), delivery (16). Section 3 lists
+what looks wrong but is not.
 
 ## 2. Each problem in detail
 
@@ -214,10 +220,13 @@ in stage 2, as described in the decisions.
   afterwards: 0 mismatches against the generator's record, N27, F27).
 - **Effect if uncaught:** the streaming source lists a file once; rows not yet
   written when it was read are never counted.
-- **Handling (stage 2):** the ledger records rows per file; the monitor
-  compares landed files with the ledger, and a reconcile command re-reads every
-  file and inserts what is missing (harmless to repeat, because of problem 1's
-  dedupe).
+- **Handling:** the ledger records the lines read from every file.
+  `.\ops.ps1 reconcile` re-reads every landed file (live and archived) with a
+  separate checkpoint and stores whatever is missing. Because of problem 1's
+  dedupe it adds nothing already stored, so it is safe at any time, and the new
+  events it reports measure what was missed. In every live run so far the
+  ledger matched the generator's row count exactly: no half-read file has been
+  observed.
 
 ## 3. Not problems
 

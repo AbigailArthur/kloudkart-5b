@@ -5,15 +5,21 @@ Operate the live shopper-activity pipeline from Windows PowerShell 5.1.
     .\ops.ps1 stop                  stop it; a batch in flight rolls back, nothing half-stored
     .\ops.ps1 status                job, last commit, files waiting, today's totals
     .\ops.ps1 monitor [-Minutes 0]  freshness alert by mail to Mailpit (0 = run until Ctrl+C)
+    .\ops.ps1 reconcile             re-read every landed file and store whatever is missing
 
 Freshness: a file is waiting from the moment it lands until its batch commits.
 The alert fires when the oldest waiting file is older than -ThresholdSeconds
 (default 30). A quiet feed (no new files) is not stale: nothing is waiting.
 One mail when it starts, a reminder every -RepeatMinutes while it lasts, one
 when it recovers. Mail goes to Mailpit (docker compose --profile alerts up -d).
+
+Reconcile: every file in landing\live and landing\archive is read again with a
+separate, temporary checkpoint. Events already stored are skipped (dedupe on
+event_id), so it is safe at any time, also while the job runs; the new events
+it reports are what the live job had missed (data_findings.md problem 16).
 #>
 param(
-    [Parameter(Mandatory = $true)][ValidateSet('start', 'stop', 'status', 'monitor')][string]$Command,
+    [Parameter(Mandatory = $true)][ValidateSet('start', 'stop', 'status', 'monitor', 'reconcile')][string]$Command,
     [int]$ThresholdSeconds = 30,
     [int]$IntervalSeconds = 5,
     [int]$RepeatMinutes = 10,
@@ -86,6 +92,22 @@ switch ($Command) {
         "today (UTC)  : $today"
         $p = Get-Content checkpoints\stream_events.log -Tail 200 -ErrorAction SilentlyContinue | Where-Object { $_ -like '{"progress"*' } | Select-Object -Last 1
         if ($p) { "last batch   : $p" }
+    }
+    'reconcile' {
+        docker compose up -d db spark 2>$null
+        $run = '/opt/kloudkart/state/reconcile_' + (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmss')
+        $ids = @()
+        foreach ($src in 'landing/live', 'landing/archive/opt/kloudkart/landing/live') {
+            $ckpt = "$run" + '_' + ($src -split '/')[1]
+            docker compose exec -T -e PYTHONPATH=/opt/kloudkart/jobs spark spark-submit /opt/kloudkart/jobs/stream_events.py --once --source "/opt/kloudkart/$src" --checkpoint $ckpt 2>$null | Out-Null
+            if ($LASTEXITCODE -ne 0) { "reconcile FAILED reading $src (exit $LASTEXITCODE)"; return }
+            $meta = docker compose exec -T spark cat "$ckpt/metadata" 2>$null
+            if ($meta) { $ids += "'" + ($meta | ConvertFrom-Json).id + "'" }
+            docker compose exec -T spark rm -rf $ckpt
+        }
+        if (-not $ids) { 'reconcile: no files to read'; break }
+        Sql ("SELECT 'reconcile: ' || count(DISTINCT file_name) || ' files re-read, ' || coalesce(sum(data_lines), 0) || ' lines, ' || " +
+             "coalesce(sum(events_new), 0) || ' events were missing and are now stored' FROM ingest_ledger WHERE query_id IN (" + ($ids -join ',') + ');')
     }
     'monitor' {
         $ui = Setting 'MAILPIT_UI_PORT' '8025'

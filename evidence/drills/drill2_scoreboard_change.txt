@@ -1,4 +1,4 @@
-# Drill 3: a new scoreboard definition, switched over while the feed runs
+# Drill 2 (rehearsal): a new scoreboard definition, switched over while the feed runs
 
 07:53:29 UTC  job running on scoreboard v1; feed started (4 minutes)
 07:55:15 UTC  v2 deployed: job restarted with the new sink (schema applied at start)

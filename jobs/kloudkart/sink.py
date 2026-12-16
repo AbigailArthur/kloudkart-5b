@@ -102,9 +102,11 @@ def connect() -> psycopg.Connection:
 
 
 def apply_schema(conn: psycopg.Connection) -> int:
-    """Create anything missing (schema.sql is safe to run again) and return the
-    number of catalogue products: the job refuses to start without them."""
-    conn.execute((SQL_DIR / "schema.sql").read_text())
+    """Create anything missing (schema.sql) and load the product catalogue
+    (products.sql); both are safe to run again, so a new machine needs only the
+    feed and .env. Returns the number of catalogue products."""
+    for name in ("schema.sql", "products.sql"):
+        conn.execute((SQL_DIR / name).read_text())
     products = conn.execute("SELECT count(*) FROM product").fetchone()[0]
     conn.commit()
     return products
@@ -115,6 +117,9 @@ def write_batch(conn: psycopg.Connection, query_id: str, batch_id: int, rows) ->
     included). Returns the batch totals for the job's log."""
     with conn.transaction():
         cur = conn.cursor()
+        # one writer at a time: the live job and a reconcile run may both write,
+        # and two transactions rebuilding the same minute must not interleave
+        cur.execute("SELECT pg_advisory_xact_lock(hashtext('kloudkart_sink'))")
         cur.execute(STAGE)
         with cur.copy(f"COPY batch_line ({', '.join(LINE_COLUMNS)}, line_md5) FROM STDIN") as copy:
             for row in rows:

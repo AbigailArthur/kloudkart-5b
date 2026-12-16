@@ -22,6 +22,29 @@ The mail says how far behind, how many files wait, the oldest file, whether the
 job is running (and how to start it), and that nothing is lost or counted
 twice, only late.
 
+## Why these settings
+
+- Threshold 30 s: Nana's own bar. The measured 95th percentile is 2.3 to 2.6 s
+  (latency_report.md), so anything over 30 s is a fault, not noise.
+- A check every 5 s: detection within 35 s, for one small query and one folder
+  listing per check.
+- A reminder every 10 minutes, not on every check: a 2-hour outage during a
+  flash sale sends 1 alert, 11 reminders and 1 recovery instead of 1,440 mails,
+  and the reminders keep an unresolved incident from being forgotten.
+
+## Who acts, and what they do first
+
+The data engineer on call receives the mail (Mailpit stands in for the team's
+inbox). First action, from `runbook.md`: run `.\ops.ps1 status`.
+
+- Job NOT running: `.\ops.ps1 start`; the waiting files are counted within a
+  minute and a RECOVERED mail follows.
+- Job running but files waiting: read the last batch line and the job log for
+  a slow or failing step, as the runbook describes.
+
+Nana's analyst is told the dashboard is behind, not wrong: nothing is lost or
+counted twice.
+
 ## Alternatives
 
 | Option | Why not |

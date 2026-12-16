@@ -28,3 +28,21 @@ password anywhere but `.env`; one commit per stage after a token check.
 
     copy .env.example .env      # then set the two passwords (stage 0 does this)
     docker compose up -d --build
+
+## Progress
+
+Updated at the end of every stage. Commits before this table were labelled by
+the order the work was done, not by the stages above; this is the mapping.
+
+| Stage | Status | Commits | Where to look |
+|---|---|---|---|
+| 0. Setup | done | 92b9954 | `docker-compose.yml`, `docker-compose.override.yml` (checkpoint volume, ADR 0004) |
+| 1. Diagnose the feed | done | ea8860b | `data_findings.md`, `evidence/feed/` |
+| 2. Pipeline | done | f2753a4 | `jobs/`, ADRs 0001-0003 |
+| 3. Prove it | done | f2753a4, 910cf53, b08f6c6 | re-upload: `evidence/stream/backfill_normal.csv`; kill: `evidence/drills/drill1_kill_mid_batch.txt`; late data: `checks/late_data.sql`; totals: `checks/check_totals.sql` |
+| 4. Freshness | done | aa17b63 (labelled "Stage 3"), d415768 | `latency_report.md`, ADR 0004, `evidence/stream/` |
+| 5. Alert | done | 6322094 (labelled "Stage 4") | `ops.ps1 monitor`, ADR 0005, `evidence/ops/alert_test.txt` |
+| 6. Load test | in progress | | `loadtest/` |
+| 7. Drills | rehearsed; runbook and post-mortem to write | 910cf53 (labelled "Stage 5") | `evidence/drills/`, ADR 0006 |
+| 8. Improvement and memo | to do | | |
+| 9. Stretch | to do | | |

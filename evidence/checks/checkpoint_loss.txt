@@ -1,4 +1,4 @@
-# Drill 2: delete the checkpoint and re-read every file
+# Checkpoint loss: delete the checkpoint and re-read every file (an extra test, not one of the brief's two drills)
 
 --- before: what is stored
  events | purchases |        events_fingerprint        |      scoreboard_fingerprint      

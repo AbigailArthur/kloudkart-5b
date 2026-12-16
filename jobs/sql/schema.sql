@@ -122,3 +122,18 @@ LANGUAGE sql AS $$
     GROUP BY 1, 2;
     SELECT cardinality(minutes);
 $$;
+
+-- The contract for whoever queries these tables (read it with \d+ in psql).
+COMMENT ON TABLE product IS 'The 26 catalogue products of cohort_1 with category and GHS price; loaded by the job at every start from jobs/sql/products.sql.';
+COMMENT ON TABLE event IS 'Every shopper event exactly once: the first copy of each event_id in landing order, cleaned (data_findings.md).';
+COMMENT ON COLUMN event.event_time IS 'When the event happened, UTC. If the feed time was unreadable: the landing time of its file (time_format = estimated_from_landing).';
+COMMENT ON COLUMN event.category IS 'Catalogue category for the 26 catalogue products, otherwise the feed label normalised; the label as written is in category_text (ADR 0003).';
+COMMENT ON COLUMN event.quantity IS 'Units; NULL when the feed value was 0, negative or unreadable (issue invalid_quantity).';
+COMMENT ON COLUMN event.unit_price_ghs IS 'Price per unit in GHS, pesewas converted; NULL when the feed value was unusable (issue unusable_price).';
+COMMENT ON COLUMN event.issues IS 'Fields repaired or set aside without losing the event, for example price_in_pesewas, invalid_quantity, category_conflicts_catalogue.';
+COMMENT ON COLUMN event.landed_at IS 'When the file holding the event landed, UTC; landed_at minus event_time is how late the event arrived.';
+COMMENT ON TABLE quarantine IS 'Lines that cannot be counted as events, with the reason; they are in no count.';
+COMMENT ON TABLE ingest_ledger IS 'One row per file per micro-batch: data_lines = events_new + repeats + quarantined; committed_at minus landed_at is landed-to-queryable time.';
+COMMENT ON TABLE minute_activity IS 'The scoreboard: events per UTC minute, category and type, rebuilt from event whenever the minute gets a new event; late events count in the minute they happened.';
+COMMENT ON VIEW daily_purchases IS 'Purchases per UTC day and category; is_final is true once the day ended more than 48 h ago, after which late events can no longer change it (ADR 0002).';
+COMMENT ON TABLE minute_activity_v2 IS 'Scoreboard v2 per UTC minute and category, with units and purchase value in GHS; rebuilt only by refresh_minute_activity_v2 (ADR 0006).';

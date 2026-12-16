@@ -61,7 +61,7 @@ def main() -> None:
 
     with sink.connect() as conn:
         if sink.apply_schema(conn) == 0:
-            raise SystemExit("table product is empty: load jobs/sql/products.sql first")
+            raise SystemExit("table product is still empty after loading jobs/sql/products.sql")
 
     spark = settings.spark_session("stream-events")
     spark.sparkContext.setLogLevel("WARN")

@@ -11,6 +11,11 @@ be provably right at the switch: no minute counted by the old rule on one side
 and the new rule on the other, nothing missed between the backfill and the
 first live batch.
 
+This is the rehearsal for the brief's Drill 2, a change the checkpoint cannot
+absorb. Here the checkpoint holds only which files were read (ADR 0001), so it
+survives any change to how the scoreboard aggregates; the work is rebuilding
+history and proving the switch.
+
 ## Decision
 
 Scoreboard v2 (`minute_activity_v2`): one row per minute and category with
@@ -39,7 +44,7 @@ v1 keeps running until its readers move.
 
 ## Evidence
 
-`evidence/drills/drill3_new_scoreboard.txt`: v1 ran for 90 s of a 4-minute live
+`evidence/drills/drill2_scoreboard_change.txt`: v1 ran for 90 s of a 4-minute live
 feed; v2 was deployed with the job restarted while files kept landing; the
 backfill rebuilt 32 minutes while the job ran; the job then wrote 109 v2 rows on
 its own. Over all 123 minute-and-category keys: 0 differences between v2 and a
