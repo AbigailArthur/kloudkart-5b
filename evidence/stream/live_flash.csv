@@ -1,0 +1,32 @@
+item,value
+ledger: files,100
+ledger: data lines,18442
+ledger: new events,18352
+ledger: repeats,74
+ledger: quarantined,16
+ledger: micro-batches,98
+event: rows,18352
+event: purchases,553
+scoreboard: events (must equal event rows),18352
+scoreboard: purchases,553
+event: category_conflicts_catalogue,60
+event: usable price on a catalogue product,18081
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,16
+freshness: files measured,100
+freshness: data lines per file (average),184
+freshness: median seconds landed to queryable,1.30
+freshness: 95th percentile seconds,2.31
+freshness: max seconds,8.89
+freshness: files over 30 seconds,0
+monitor: alert mails sent,0
+scoreboard v2: minute and category keys differing from a direct count,0
+listing: files still in landing/live,1
+listing: falling-behind warnings in the job log,1
+generator: rows written,18442
+generator: batches,100
+run: generator,--flash-sale --minutes 5 --interval 3
+run: wall clock seconds,301.5
+run: host clock minus database clock ms,-397
+run: cpus,2
+run: memory gb,4
