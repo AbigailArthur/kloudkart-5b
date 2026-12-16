@@ -1,0 +1,25 @@
+# Drill 2: delete the checkpoint and re-read every file
+
+--- before: what is stored
+ events | purchases |        events_fingerprint        |      scoreboard_fingerprint      
+--------+-----------+----------------------------------+----------------------------------
+   2396 |        68 | db28e17f5c7fc5dd46d6ca5e42e843fd | bae0e72df3b2a9d23ddec37b1fa6f0b6
+(1 row)
+
+16:25:43 UTC  job stopped, checkpoint deleted
+16:25:43 UTC  24 archived files moved back to landing\live: 30 files to read
+16:26:09 UTC  job started with a new, empty checkpoint
+16:26:26 UTC  every file read a second time
+--- after: what is stored (must equal before)
+ events | purchases |        events_fingerprint        |      scoreboard_fingerprint      
+--------+-----------+----------------------------------+----------------------------------
+   2396 |        68 | db28e17f5c7fc5dd46d6ca5e42e843fd | bae0e72df3b2a9d23ddec37b1fa6f0b6
+(1 row)
+
+--- ledger by query run (old checkpoint, new checkpoint)
+ query_run | files | lines | new_events | repeats | quarantined | first_commit 
+-----------+-------+-------+------------+---------+-------------+--------------
+ b15d8a26  |    30 |  2427 |       2396 |      29 |           2 | 16:24:24
+ 89a1f5dc  |    30 |  2427 |          0 |    2425 |           2 | 16:26:24
+(2 rows)
+

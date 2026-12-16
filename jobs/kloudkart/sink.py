@@ -6,9 +6,10 @@ mid-batch leaves nothing behind, and the batch simply runs again.
     2. events go into `event`, the first copy of each event_id in landing order;
        a repeat of an event already stored is ignored (ON CONFLICT DO NOTHING)
     3. uncountable lines go into `quarantine`, with their reason
-    4. scoreboard rows (`minute_activity`) for every minute that received a new
-       event are recalculated from `event`: never incremented, so a batch that
-       runs twice, or a late event, cannot count twice
+    4. scoreboard rows (`minute_activity`, and `minute_activity_v2` through
+       refresh_minute_activity_v2) for every minute that received a new event
+       are recalculated from `event`: never incremented, so a batch that runs
+       twice, or a late event, cannot count twice
     5. one ledger row per file: lines read = new events + repeats + quarantined
 
 Running the same batch again changes nothing. Connection details come from the
@@ -128,6 +129,8 @@ def write_batch(conn: psycopg.Connection, query_id: str, batch_id: int, rows) ->
         if minutes:
             cur.execute(CLEAR_MINUTES, {"minutes": minutes})
             cur.execute(RECALCULATE, {"minutes": minutes})
+            # scoreboard v2 (ADR 0006): the same function the backfill uses
+            cur.execute("SELECT refresh_minute_activity_v2(%(minutes)s::timestamptz[])", {"minutes": minutes})
         cur.execute(LEDGER, {"query_id": query_id, "batch_id": batch_id,
                              "files": list(new_by_file), "counts": list(new_by_file.values())})
         totals = cur.execute("""

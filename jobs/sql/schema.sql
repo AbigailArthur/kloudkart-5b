@@ -81,3 +81,44 @@ FROM (SELECT (minute AT TIME ZONE 'UTC')::date AS day, category, sum(events) AS 
       FROM minute_activity
       WHERE event_type = 'purchase'
       GROUP BY 1, 2) AS d;
+
+-- Scoreboard v2 (ADR 0006): one row per minute and category, with purchase
+-- units and value. Rows are rebuilt by refresh_minute_activity_v2, the ONE
+-- definition used both by every micro-batch and by the backfill of history.
+CREATE TABLE IF NOT EXISTS minute_activity_v2 (
+    minute              timestamptz NOT NULL,
+    category            text NOT NULL,
+    views               integer NOT NULL,
+    cart_adds           integer NOT NULL,
+    purchases           integer NOT NULL,
+    units_purchased     integer NOT NULL,
+    purchase_value_ghs  numeric(14,2) NOT NULL,
+    purchases_unvalued  integer NOT NULL,   -- quantity or price unusable (problems 6, 7)
+    updated_at          timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (minute, category)
+);
+
+-- Rebuild the given minutes from `event`. The advisory lock makes a backfill
+-- and a micro-batch take turns, so neither can write counts the other has not
+-- seen. Value = quantity x price, the event's price or else the catalogue's.
+CREATE OR REPLACE FUNCTION refresh_minute_activity_v2(minutes timestamptz[]) RETURNS integer
+LANGUAGE sql AS $$
+    SELECT pg_advisory_xact_lock(hashtext('minute_activity_v2'));
+    DELETE FROM minute_activity_v2 WHERE minute = ANY(minutes);
+    INSERT INTO minute_activity_v2 (minute, category, views, cart_adds, purchases,
+                                    units_purchased, purchase_value_ghs, purchases_unvalued)
+    SELECT t.minute, e.category,
+           count(*) FILTER (WHERE e.event_type = 'view'),
+           count(*) FILTER (WHERE e.event_type = 'cart_add'),
+           count(*) FILTER (WHERE e.event_type = 'purchase'),
+           coalesce(sum(e.quantity) FILTER (WHERE e.event_type = 'purchase'), 0),
+           coalesce(sum(e.quantity * coalesce(e.unit_price_ghs, p.unit_price_ghs))
+                    FILTER (WHERE e.event_type = 'purchase'), 0),
+           count(*) FILTER (WHERE e.event_type = 'purchase'
+                            AND (e.quantity IS NULL OR coalesce(e.unit_price_ghs, p.unit_price_ghs) IS NULL))
+    FROM unnest(minutes) AS t(minute)
+    JOIN event e ON e.event_time >= t.minute AND e.event_time < t.minute + interval '1 minute'
+    LEFT JOIN product p USING (product_id)
+    GROUP BY 1, 2;
+    SELECT cardinality(minutes);
+$$;

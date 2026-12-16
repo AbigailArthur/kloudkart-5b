@@ -1,0 +1,54 @@
+# Drill 1: kill the job in the middle of a batch
+
+16:23:16 UTC  job started on an empty database
+16:23:22 UTC  30 files landed at once
+--- batch in flight: the job's session, inside its transaction
+  pid  | state  | waiting_for | has_written_rows |                statement                
+-------+--------+-------------+------------------+-----------------------------------------
+ 33262 | active | Lock        | t                |                                        +
+       |        |             |                  | INSERT INTO ingest_ledger (query_id, ba
+(1 row)
+
+--- events visible to anyone else meanwhile
+ events_visible 
+----------------
+              0
+(1 row)
+
+16:23:41 UTC  job killed with SIGKILL (processes 15173, 15179, 15226)
+--- after the kill: sessions left (none expected)
+ pid | state | waiting_for | has_written_rows | statement 
+-----+-------+-------------+------------------+-----------
+(0 rows)
+
+--- after the kill: what was stored
+ events | quarantined | ledger_rows | scoreboard_rows 
+--------+-------------+-------------+-----------------
+      0 |           0 |           0 |               0
+(1 row)
+
+16:24:10 UTC  job restarted
+--- after the restart: ledger by batch
+ batch_id | files | lines | new_events | committed 
+----------+-------+-------+------------+-----------
+        0 |    24 |  1879 |       1860 | 16:24:24
+        1 |     6 |   548 |        536 | 16:24:28
+(2 rows)
+
+--- reconciliation
+generator rows written,2427
+item,value
+ledger: files,30
+ledger: data lines,2427
+ledger: new events,2396
+ledger: repeats,29
+ledger: quarantined,2
+ledger: micro-batches,2
+event: rows,2396
+event: purchases,68
+scoreboard: events (must equal event rows),2396
+scoreboard: purchases,68
+event: category_conflicts_catalogue,11
+event: usable price on a catalogue product,2355
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,2

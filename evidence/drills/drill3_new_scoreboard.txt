@@ -1,0 +1,36 @@
+# Drill 3: a new scoreboard definition, switched over while the feed runs
+
+07:53:29 UTC  job running on scoreboard v1; feed started (4 minutes)
+07:55:15 UTC  v2 deployed: job restarted with the new sink (schema applied at start)
+07:55:15 UTC  backfill done while the job runs: 32 minutes rebuilt from stored events
+07:57:33 UTC  feed finished: generator wrote 6349 rows
+--- ledger
+ files | lines | new_events | repeats | quarantined 
+-------+-------+------------+---------+-------------
+    80 |  6349 |       6283 |      57 |           9
+(1 row)
+
+--- v2 rows written by the job after the backfill (the sink keeps v2 current)
+ rows_updated_after_backfill 
+-----------------------------
+                         109
+(1 row)
+
+--- v2 against a direct count from event (every minute and category; 0 expected)
+ keys_compared | mismatches 
+---------------+------------
+           123 |          0
+(1 row)
+
+--- v2 against v1 (views, carts, purchases per minute and category; 0 expected)
+ keys_compared | mismatches 
+---------------+------------
+           123 |          0
+(1 row)
+
+--- v2 totals
+ rows | views | cart_adds | purchases | units | value_ghs | unvalued | events 
+------+-------+-----------+-----------+-------+-----------+----------+--------
+  123 |  5318 |       790 |       175 |   229 | 438529.18 |        1 |   6283
+(1 row)
+
