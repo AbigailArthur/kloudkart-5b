@@ -42,7 +42,22 @@ the order the work was done, not by the stages above; this is the mapping.
 | 3. Prove it | done | f2753a4, 910cf53, b08f6c6 | re-upload: `evidence/stream/backfill_normal.csv`; kill: `evidence/drills/drill1_kill_mid_batch.txt`; late data: `checks/late_data.sql`; totals: `checks/check_totals.sql` |
 | 4. Freshness | done | aa17b63 (labelled "Stage 3"), d415768 | `latency_report.md`, ADR 0004, `evidence/stream/` |
 | 5. Alert | done | 6322094 (labelled "Stage 4") | `ops.ps1 monitor`, ADR 0005, `evidence/ops/alert_test.txt` |
-| 6. Load test | done | 5bc4ba0, and the ADR 0007 commit | `loadtest/results/load_test.csv`, ADR 0007 |
-| 7. Drills | rehearsed; runbook and post-mortem to write | 910cf53 (labelled "Stage 5") | `evidence/drills/`, ADR 0006 |
+| 6. Load test | done | 5bc4ba0, 71a6ce1 | `loadtest/results/load_test.csv`, ADR 0007 |
+| 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), and the stage 7 commit | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
 | 8. Improvement and memo | to do | | |
 | 9. Stretch | to do | | |
+
+## Decisions (ADRs)
+
+Each decision in `docs/adr/` answers one question, with the alternatives
+considered, the evidence and the cost if wrong.
+
+| ADR | The question it answers |
+|---|---|
+| [0001](docs/adr/0001-transactional-sink.md) | How does the job write to PostgreSQL, and why are raw events and scoreboard counts duplicate-safe? |
+| [0002](docs/adr/0002-late-data-and-day-finality.md) | How is late data counted, and when is a day's purchase count final? |
+| [0003](docs/adr/0003-category-from-product-reference.md) | Which category does an event belong to when the feed's label is wrong? |
+| [0004](docs/adr/0004-keep-listings-small.md) | How does freshness stay flat as files pile up on a Windows machine? |
+| [0005](docs/adr/0005-freshness-alert.md) | When does the freshness alert fire, who acts on it, and who restarts the job? |
+| [0006](docs/adr/0006-scoreboard-v2-switch-over.md) | How is a change to the scoreboard shipped without counting anything twice? |
+| [0007](docs/adr/0007-is-spark-justified.md) | Is Spark justified at this volume? |

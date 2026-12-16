@@ -1,6 +1,6 @@
-# ADR 0005: Alert on the oldest file still waiting, not on silence
+# ADR 0005: Alert on the oldest file still waiting, not on silence; a person restarts the job
 
-- Status: accepted, 2026-12-15
+- Status: accepted, 2026-12-15 (restart decision added 2026-12-16)
 - Author: Abigail Arthur
 
 ## Context
@@ -44,6 +44,20 @@ inbox). First action, from `runbook.md`: run `.\ops.ps1 status`.
 
 Nana's analyst is told the dashboard is behind, not wrong: nothing is lost or
 counted twice.
+
+## When the job stops, a person restarts it
+
+The monitor alerts; it does not restart the job. A job that dies on the same
+bad input or broken setting would be restarted in a loop, each restart costing
+10 to 20 s of Spark start-up, and the fault would be hidden rather than fixed.
+A Docker restart policy would not help either: the job runs inside the
+container, not as its main process. Recovery is one command (`.\ops.ps1 start`,
+`runbook.md` section 4) and re-runs any batch that was in flight. No data is
+lost while the job is down: in the alert test it was down 98 s, every row was
+stored, and the data was fresh 26 s after the restart. The cost is that
+freshness depends on someone acting on the mail. If unattended running becomes
+a requirement, the next step is one automatic restart attempt in the monitor,
+with a mail either way and no second attempt until a person has looked.
 
 ## Alternatives
 

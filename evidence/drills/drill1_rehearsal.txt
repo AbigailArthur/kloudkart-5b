@@ -1,0 +1,73 @@
+# Drill 1 rehearsal: the job killed at an unannounced moment on a live feed, recovered with runbook.md only
+
+10:11:46 UTC  live feed and monitor running
+10:13:25 UTC  INCIDENT: streaming job killed with SIGKILL (processes 87243, 87249, 87296)
+--- what was in flight (Spark checkpoint)
+last batch planned: 31, last batch finished: 31
+killed between batches: nothing in flight
+--- what the database holds for that batch
+ batch_id | files | lines 
+----------+-------+-------
+       31 |     1 |   104
+(1 row)
+
+10:14:04 UTC  DETECTED: alert received: [KloudKart] STALE: live shopper data 33 s behind
+--- runbook 5.1: .\ops.ps1 status
+job          : NOT running
+waiting      : 13 file(s), oldest 39 s (events_000035_20261216T101326.csv)
+archived     : 32 file(s)
+last commit  : 2026-12-16 10:13:24 UTC, 41 s ago
+today (UTC)  : 2695 events, 78 purchases
+last batch   : {"progress": 31, "rows": 104, "ms": {"triggerExecution": 286, "queryPlanning": 24, "getBatch": 17, "commitOffsets": 22, "latestOffset": 38, "addBatch": 160, "walCommit": 20}}
+--- runbook 5.2: newest batches in the ledger
+ batch_id | files | lines |              max              
+----------+-------+-------+-------------------------------
+       31 |     1 |   104 | 2026-12-16 10:13:24.250194+00
+       30 |     1 |   120 | 2026-12-16 10:13:22.245122+00
+       29 |     1 |    86 | 2026-12-16 10:13:18.267162+00
+(3 rows)
+
+10:14:16 UTC  RECOVERY: runbook 5.3: .\ops.ps1 start (checkpoint kept)
+10:14:39 UTC  runbook 5.4: .\ops.ps1 status shows waiting : nothing
+--- the in-flight batch 31 after the restart
+ batch_id | files | lines | committed 
+----------+-------+-------+-----------
+       31 |     1 |   104 | 10:13:24
+(1 row)
+
+10:17:48 UTC  feed finished
+--- runbook 6.1: .\ops.ps1 reconcile
+reconcile: 120 files re-read, 9501 lines, 0 events were missing and are now stored
+--- runbook 6.2: checks\check_totals.sql, against the generator
+generator rows written,9501
+item,value
+ledger: files,120
+ledger: query runs (checkpoints),3
+ledger: micro-batches,105
+ledger: data lines,19002
+ledger: new events,9394
+ledger: repeats,9586
+ledger: quarantined,22
+event: rows,9394
+event: purchases,276
+scoreboard: events (must equal event rows),9394
+scoreboard: purchases,276
+event: category_conflicts_catalogue,37
+event: usable price on a catalogue product,9253
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,11
+--- mails received
+2026-12-16T10:14:00.371Z  [KloudKart] STALE: live shopper data 33 s behind
+2026-12-16T10:14:27.798Z  [KloudKart] RECOVERED: live shopper data is fresh
+--- monitor output around the incident
+10:13:59 waiting  12 file(s), oldest   33 s
+  mail sent: [KloudKart] STALE: live shopper data 33 s behind
+10:14:05 waiting  14 file(s), oldest   39 s
+10:14:10 waiting  15 file(s), oldest   44 s
+10:14:16 waiting  17 file(s), oldest   50 s
+10:14:21 waiting  19 file(s), oldest   55 s
+  mail sent: [KloudKart] RECOVERED: live shopper data is fresh
+
+# Note added after the run: nothing was in flight (the kill came 1 s after batch 31 committed),
+# so the section headed 'the in-flight batch 31 after the restart' shows batch 31 committed before the kill, at 10:13:24.
+# The mid-batch case (a planned batch rolled back and re-run) is proven in drill1_kill_mid_batch.txt.
