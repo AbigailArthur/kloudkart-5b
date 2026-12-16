@@ -43,8 +43,8 @@ the order the work was done, not by the stages above; this is the mapping.
 | 4. Freshness | done | aa17b63 (labelled "Stage 3"), d415768 | `latency_report.md`, ADR 0004, `evidence/stream/` |
 | 5. Alert | done | 6322094 (labelled "Stage 4") | `ops.ps1 monitor`, ADR 0005, `evidence/ops/alert_test.txt` |
 | 6. Load test | done | 5bc4ba0, 71a6ce1 | `loadtest/results/load_test.csv`, ADR 0007 |
-| 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), and the stage 7 commit | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
-| 8. Improvement and memo | improvement done; memo to write | the stage 8 commit | ADR 0008, `checks/cart_signal.sql`, `evidence/checks/cart_signal.txt` |
+| 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), 335707c | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
+| 8. Improvement and memo | done | 52ec6b7, the memo commit | ADR 0008, `checks/cart_signal.sql`, `evidence/checks/cart_signal.txt`, `memo_to_nana.md` |
 | 9. Stretch | to do | | |
 
 ## Decisions (ADRs)
