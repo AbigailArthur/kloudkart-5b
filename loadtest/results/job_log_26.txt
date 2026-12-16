@@ -1,0 +1,164 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 09:06:42 INFO SparkContext: Running Spark version 4.1.3
+26/12/16 09:06:42 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 09:06:42 INFO SparkContext: Java version 17.0.19+10
+26/12/16 09:06:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 09:06:42 INFO ResourceUtils: ==============================================================
+26/12/16 09:06:42 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 09:06:42 INFO ResourceUtils: ==============================================================
+26/12/16 09:06:42 INFO SparkContext: Submitted application: stream-events
+26/12/16 09:06:42 INFO SecurityManager: Changing view acls to: spark
+26/12/16 09:06:42 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 09:06:42 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 09:06:42 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 09:06:42 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 09:06:42 INFO Utils: Successfully started service 'sparkDriver' on port 44245.
+26/12/16 09:06:42 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 09:06:42 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 09:06:43 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 09:06:43 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 09:06:43 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 09:06:43 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c627f914-6755-4030-a3e8-b5c70c2345c2
+26/12/16 09:06:43 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 09:06:43 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 09:06:43 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 09:06:43 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 09:06:43 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 09:06:43 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 09:06:43 INFO SecurityManager: Changing view acls to: spark
+26/12/16 09:06:43 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 09:06:43 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 09:06:43 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 09:06:43 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 09:06:43 INFO Executor: Starting executor ID driver on host ee31e416c7af
+26/12/16 09:06:43 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 09:06:43 INFO Executor: Java version 17.0.19+10
+26/12/16 09:06:43 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 09:06:43 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@474e5b58 for default.
+26/12/16 09:06:43 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37921.
+26/12/16 09:06:43 INFO NettyBlockTransferService: Server created on ee31e416c7af:37921
+26/12/16 09:06:43 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 09:06:43 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ee31e416c7af, 37921, None)
+26/12/16 09:06:43 INFO BlockManagerMasterEndpoint: Registering block manager ee31e416c7af:37921 with 1048.8 MiB RAM, BlockManagerId(driver, ee31e416c7af, 37921, None)
+26/12/16 09:06:43 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ee31e416c7af, 37921, None)
+26/12/16 09:06:43 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ee31e416c7af, 37921, None)
+reading /opt/kloudkart/landing/live, checkpoint /opt/kloudkart/state/stream_events, archive /opt/kloudkart/landing/archive
+26/12/16 09:06:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+{"files": 1, "data_lines": 106, "events_new": 106, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 0, "seconds": 2.43}
+26/12/16 09:06:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4824 milliseconds
+{"progress": 0, "rows": 107, "ms": {"triggerExecution": 4809, "queryPlanning": 725, "getBatch": 78, "commitOffsets": 189, "latestOffset": 55, "addBatch": 3707, "walCommit": 37}}
+{"files": 1, "data_lines": 95, "events_new": 95, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 1, "seconds": 0.22}
+{"progress": 1, "rows": 96, "ms": {"triggerExecution": 1023, "queryPlanning": 355, "getBatch": 32, "commitOffsets": 31, "latestOffset": 70, "addBatch": 444, "walCommit": 79}}
+{"files": 1, "data_lines": 62, "events_new": 62, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 2, "seconds": 0.21}
+{"progress": 2, "rows": 63, "ms": {"triggerExecution": 631, "queryPlanning": 99, "getBatch": 28, "commitOffsets": 31, "latestOffset": 84, "addBatch": 351, "walCommit": 31}}
+{"files": 1, "data_lines": 81, "events_new": 81, "quarantined": 0, "repeats": 0, "minutes_recalculated": 1, "batch_id": 3, "seconds": 0.28}
+{"progress": 3, "rows": 82, "ms": {"triggerExecution": 616, "queryPlanning": 52, "getBatch": 27, "commitOffsets": 28, "latestOffset": 47, "addBatch": 425, "walCommit": 31}}
+{"files": 1, "data_lines": 70, "events_new": 68, "quarantined": 0, "repeats": 2, "minutes_recalculated": 3, "batch_id": 4, "seconds": 0.14}
+{"progress": 4, "rows": 71, "ms": {"triggerExecution": 536, "queryPlanning": 93, "getBatch": 23, "commitOffsets": 26, "latestOffset": 80, "addBatch": 282, "walCommit": 26}}
+{"files": 1, "data_lines": 87, "events_new": 87, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 5, "seconds": 0.13}
+{"progress": 5, "rows": 88, "ms": {"triggerExecution": 561, "queryPlanning": 61, "getBatch": 24, "commitOffsets": 23, "latestOffset": 53, "addBatch": 361, "walCommit": 33}}
+{"files": 1, "data_lines": 53, "events_new": 53, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 6, "seconds": 0.15}
+{"progress": 6, "rows": 54, "ms": {"triggerExecution": 434, "queryPlanning": 41, "getBatch": 22, "commitOffsets": 37, "latestOffset": 58, "addBatch": 247, "walCommit": 23}}
+{"files": 1, "data_lines": 83, "events_new": 80, "quarantined": 0, "repeats": 3, "minutes_recalculated": 8, "batch_id": 7, "seconds": 0.13}
+{"progress": 7, "rows": 84, "ms": {"triggerExecution": 377, "queryPlanning": 45, "getBatch": 19, "commitOffsets": 29, "latestOffset": 48, "addBatch": 210, "walCommit": 23}}
+{"files": 1, "data_lines": 112, "events_new": 111, "quarantined": 0, "repeats": 1, "minutes_recalculated": 6, "batch_id": 8, "seconds": 0.11}
+{"progress": 8, "rows": 113, "ms": {"triggerExecution": 347, "queryPlanning": 44, "getBatch": 20, "commitOffsets": 23, "latestOffset": 51, "addBatch": 182, "walCommit": 23}}
+{"files": 1, "data_lines": 102, "events_new": 102, "quarantined": 0, "repeats": 0, "minutes_recalculated": 5, "batch_id": 9, "seconds": 0.19}
+{"progress": 9, "rows": 103, "ms": {"triggerExecution": 450, "queryPlanning": 32, "getBatch": 18, "commitOffsets": 33, "latestOffset": 78, "addBatch": 264, "walCommit": 22}}
+{"files": 1, "data_lines": 40, "events_new": 40, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 10, "seconds": 0.09}
+{"progress": 10, "rows": 41, "ms": {"triggerExecution": 337, "queryPlanning": 36, "getBatch": 19, "commitOffsets": 22, "latestOffset": 79, "addBatch": 155, "walCommit": 23}}
+{"files": 2, "data_lines": 93, "events_new": 90, "quarantined": 0, "repeats": 3, "minutes_recalculated": 6, "batch_id": 11, "seconds": 0.12}
+{"progress": 11, "rows": 95, "ms": {"triggerExecution": 338, "queryPlanning": 29, "getBatch": 22, "commitOffsets": 25, "latestOffset": 56, "addBatch": 180, "walCommit": 22}}
+{"files": 1, "data_lines": 96, "events_new": 96, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 12, "seconds": 0.14}
+{"progress": 12, "rows": 97, "ms": {"triggerExecution": 403, "queryPlanning": 56, "getBatch": 18, "commitOffsets": 25, "latestOffset": 61, "addBatch": 219, "walCommit": 22}}
+{"files": 1, "data_lines": 112, "events_new": 111, "quarantined": 0, "repeats": 1, "minutes_recalculated": 6, "batch_id": 13, "seconds": 0.11}
+{"progress": 13, "rows": 113, "ms": {"triggerExecution": 323, "queryPlanning": 30, "getBatch": 19, "commitOffsets": 27, "latestOffset": 40, "addBatch": 176, "walCommit": 26}}
+{"files": 1, "data_lines": 104, "events_new": 103, "quarantined": 1, "repeats": 0, "minutes_recalculated": 5, "batch_id": 14, "seconds": 0.11}
+{"progress": 14, "rows": 105, "ms": {"triggerExecution": 304, "queryPlanning": 28, "getBatch": 19, "commitOffsets": 23, "latestOffset": 44, "addBatch": 166, "walCommit": 21}}
+{"files": 1, "data_lines": 118, "events_new": 118, "quarantined": 0, "repeats": 0, "minutes_recalculated": 7, "batch_id": 15, "seconds": 0.11}
+{"progress": 15, "rows": 119, "ms": {"triggerExecution": 335, "queryPlanning": 30, "getBatch": 19, "commitOffsets": 31, "latestOffset": 54, "addBatch": 175, "walCommit": 22}}
+{"files": 1, "data_lines": 66, "events_new": 66, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 16, "seconds": 0.1}
+{"progress": 16, "rows": 67, "ms": {"triggerExecution": 308, "queryPlanning": 29, "getBatch": 19, "commitOffsets": 24, "latestOffset": 47, "addBatch": 161, "walCommit": 26}}
+{"files": 1, "data_lines": 40, "events_new": 39, "quarantined": 1, "repeats": 0, "minutes_recalculated": 4, "batch_id": 17, "seconds": 0.1}
+{"progress": 17, "rows": 41, "ms": {"triggerExecution": 306, "queryPlanning": 28, "getBatch": 20, "commitOffsets": 24, "latestOffset": 42, "addBatch": 164, "walCommit": 25}}
+{"files": 1, "data_lines": 102, "events_new": 102, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 18, "seconds": 0.1}
+{"progress": 18, "rows": 103, "ms": {"triggerExecution": 312, "queryPlanning": 25, "getBatch": 19, "commitOffsets": 22, "latestOffset": 54, "addBatch": 164, "walCommit": 25}}
+{"files": 2, "data_lines": 82, "events_new": 82, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 19, "seconds": 0.14}
+{"progress": 19, "rows": 84, "ms": {"triggerExecution": 437, "queryPlanning": 29, "getBatch": 19, "commitOffsets": 26, "latestOffset": 108, "addBatch": 229, "walCommit": 24}}
+{"files": 1, "data_lines": 115, "events_new": 111, "quarantined": 0, "repeats": 4, "minutes_recalculated": 3, "batch_id": 20, "seconds": 0.09}
+{"progress": 20, "rows": 116, "ms": {"triggerExecution": 291, "queryPlanning": 27, "getBatch": 19, "commitOffsets": 23, "latestOffset": 48, "addBatch": 151, "walCommit": 21}}
+{"files": 1, "data_lines": 60, "events_new": 57, "quarantined": 0, "repeats": 3, "minutes_recalculated": 3, "batch_id": 21, "seconds": 0.1}
+{"progress": 21, "rows": 61, "ms": {"triggerExecution": 315, "queryPlanning": 26, "getBatch": 18, "commitOffsets": 22, "latestOffset": 61, "addBatch": 160, "walCommit": 23}}
+{"files": 1, "data_lines": 92, "events_new": 92, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 22, "seconds": 0.1}
+{"progress": 22, "rows": 93, "ms": {"triggerExecution": 308, "queryPlanning": 31, "getBatch": 18, "commitOffsets": 23, "latestOffset": 60, "addBatch": 153, "walCommit": 21}}
+{"files": 1, "data_lines": 80, "events_new": 77, "quarantined": 0, "repeats": 3, "minutes_recalculated": 5, "batch_id": 23, "seconds": 0.11}
+{"progress": 23, "rows": 81, "ms": {"triggerExecution": 298, "queryPlanning": 29, "getBatch": 18, "commitOffsets": 27, "latestOffset": 40, "addBatch": 162, "walCommit": 20}}
+{"files": 1, "data_lines": 88, "events_new": 88, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 24, "seconds": 0.11}
+{"progress": 24, "rows": 89, "ms": {"triggerExecution": 287, "queryPlanning": 25, "getBatch": 18, "commitOffsets": 22, "latestOffset": 37, "addBatch": 161, "walCommit": 22}}
+{"files": 1, "data_lines": 77, "events_new": 77, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 25, "seconds": 0.09}
+{"progress": 25, "rows": 78, "ms": {"triggerExecution": 285, "queryPlanning": 25, "getBatch": 18, "commitOffsets": 21, "latestOffset": 42, "addBatch": 157, "walCommit": 21}}
+{"files": 1, "data_lines": 103, "events_new": 101, "quarantined": 0, "repeats": 2, "minutes_recalculated": 4, "batch_id": 26, "seconds": 0.1}
+{"progress": 26, "rows": 104, "ms": {"triggerExecution": 281, "queryPlanning": 23, "getBatch": 18, "commitOffsets": 23, "latestOffset": 40, "addBatch": 152, "walCommit": 22}}
+{"files": 1, "data_lines": 108, "events_new": 101, "quarantined": 0, "repeats": 7, "minutes_recalculated": 5, "batch_id": 27, "seconds": 0.16}
+{"progress": 27, "rows": 109, "ms": {"triggerExecution": 413, "queryPlanning": 31, "getBatch": 22, "commitOffsets": 29, "latestOffset": 54, "addBatch": 245, "walCommit": 29}}
+{"files": 1, "data_lines": 86, "events_new": 86, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 28, "seconds": 0.12}
+{"progress": 28, "rows": 87, "ms": {"triggerExecution": 310, "queryPlanning": 24, "getBatch": 18, "commitOffsets": 22, "latestOffset": 46, "addBatch": 173, "walCommit": 24}}
+{"files": 1, "data_lines": 120, "events_new": 120, "quarantined": 0, "repeats": 0, "minutes_recalculated": 9, "batch_id": 29, "seconds": 0.11}
+{"progress": 29, "rows": 120, "ms": {"triggerExecution": 325, "queryPlanning": 28, "getBatch": 19, "commitOffsets": 25, "latestOffset": 54, "addBatch": 170, "walCommit": 25}}
+{"files": 1, "data_lines": 104, "events_new": 104, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 30, "seconds": 0.11}
+{"progress": 30, "rows": 104, "ms": {"triggerExecution": 304, "queryPlanning": 28, "getBatch": 21, "commitOffsets": 23, "latestOffset": 43, "addBatch": 163, "walCommit": 22}}
+{"files": 1, "data_lines": 41, "events_new": 41, "quarantined": 0, "repeats": 0, "minutes_recalculated": 1, "batch_id": 31, "seconds": 0.09}
+{"progress": 31, "rows": 42, "ms": {"triggerExecution": 324, "queryPlanning": 40, "getBatch": 24, "commitOffsets": 23, "latestOffset": 47, "addBatch": 158, "walCommit": 27}}
+{"files": 1, "data_lines": 71, "events_new": 71, "quarantined": 0, "repeats": 0, "minutes_recalculated": 2, "batch_id": 32, "seconds": 0.16}
+{"progress": 32, "rows": 72, "ms": {"triggerExecution": 428, "queryPlanning": 59, "getBatch": 25, "commitOffsets": 26, "latestOffset": 53, "addBatch": 229, "walCommit": 33}}
+{"files": 1, "data_lines": 62, "events_new": 62, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 33, "seconds": 0.09}
+{"progress": 33, "rows": 63, "ms": {"triggerExecution": 277, "queryPlanning": 27, "getBatch": 22, "commitOffsets": 20, "latestOffset": 40, "addBatch": 144, "walCommit": 23}}
+{"files": 1, "data_lines": 79, "events_new": 79, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 34, "seconds": 0.09}
+{"progress": 34, "rows": 80, "ms": {"triggerExecution": 282, "queryPlanning": 25, "getBatch": 18, "commitOffsets": 23, "latestOffset": 54, "addBatch": 140, "walCommit": 21}}
+{"files": 1, "data_lines": 70, "events_new": 70, "quarantined": 0, "repeats": 0, "minutes_recalculated": 1, "batch_id": 35, "seconds": 0.09}
+{"progress": 35, "rows": 71, "ms": {"triggerExecution": 293, "queryPlanning": 23, "getBatch": 17, "commitOffsets": 27, "latestOffset": 39, "addBatch": 164, "walCommit": 20}}
+{"files": 1, "data_lines": 115, "events_new": 114, "quarantined": 1, "repeats": 0, "minutes_recalculated": 4, "batch_id": 36, "seconds": 0.1}
+{"progress": 36, "rows": 116, "ms": {"triggerExecution": 289, "queryPlanning": 23, "getBatch": 18, "commitOffsets": 24, "latestOffset": 45, "addBatch": 157, "walCommit": 21}}
+{"files": 1, "data_lines": 44, "events_new": 44, "quarantined": 0, "repeats": 0, "minutes_recalculated": 1, "batch_id": 37, "seconds": 0.09}
+{"progress": 37, "rows": 45, "ms": {"triggerExecution": 283, "queryPlanning": 22, "getBatch": 18, "commitOffsets": 24, "latestOffset": 56, "addBatch": 137, "walCommit": 24}}
+{"files": 1, "data_lines": 61, "events_new": 61, "quarantined": 0, "repeats": 0, "minutes_recalculated": 2, "batch_id": 38, "seconds": 0.1}
+{"progress": 38, "rows": 62, "ms": {"triggerExecution": 288, "queryPlanning": 27, "getBatch": 19, "commitOffsets": 27, "latestOffset": 39, "addBatch": 149, "walCommit": 26}}
+{"files": 1, "data_lines": 112, "events_new": 110, "quarantined": 0, "repeats": 2, "minutes_recalculated": 6, "batch_id": 39, "seconds": 0.09}
+{"progress": 39, "rows": 113, "ms": {"triggerExecution": 324, "queryPlanning": 33, "getBatch": 24, "commitOffsets": 28, "latestOffset": 57, "addBatch": 150, "walCommit": 29}}
+{"files": 1, "data_lines": 82, "events_new": 82, "quarantined": 0, "repeats": 0, "minutes_recalculated": 7, "batch_id": 40, "seconds": 0.09}
+{"progress": 40, "rows": 83, "ms": {"triggerExecution": 265, "queryPlanning": 20, "getBatch": 17, "commitOffsets": 21, "latestOffset": 46, "addBatch": 137, "walCommit": 21}}
+{"files": 1, "data_lines": 43, "events_new": 43, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 41, "seconds": 0.09}
+{"progress": 41, "rows": 44, "ms": {"triggerExecution": 272, "queryPlanning": 25, "getBatch": 20, "commitOffsets": 23, "latestOffset": 37, "addBatch": 141, "walCommit": 25}}
+{"files": 1, "data_lines": 46, "events_new": 45, "quarantined": 0, "repeats": 1, "minutes_recalculated": 3, "batch_id": 42, "seconds": 0.08}
+{"progress": 42, "rows": 47, "ms": {"triggerExecution": 279, "queryPlanning": 22, "getBatch": 21, "commitOffsets": 24, "latestOffset": 45, "addBatch": 138, "walCommit": 27}}
+{"files": 1, "data_lines": 86, "events_new": 86, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 43, "seconds": 0.17}
+{"progress": 43, "rows": 87, "ms": {"triggerExecution": 371, "queryPlanning": 29, "getBatch": 17, "commitOffsets": 24, "latestOffset": 40, "addBatch": 236, "walCommit": 22}}
+{"files": 1, "data_lines": 105, "events_new": 105, "quarantined": 0, "repeats": 0, "minutes_recalculated": 5, "batch_id": 44, "seconds": 0.1}
+{"progress": 44, "rows": 106, "ms": {"triggerExecution": 297, "queryPlanning": 23, "getBatch": 18, "commitOffsets": 27, "latestOffset": 43, "addBatch": 158, "walCommit": 24}}
+{"files": 1, "data_lines": 64, "events_new": 64, "quarantined": 0, "repeats": 0, "minutes_recalculated": 5, "batch_id": 45, "seconds": 0.09}
+{"progress": 45, "rows": 65, "ms": {"triggerExecution": 260, "queryPlanning": 23, "getBatch": 18, "commitOffsets": 22, "latestOffset": 39, "addBatch": 135, "walCommit": 21}}
+{"files": 1, "data_lines": 117, "events_new": 116, "quarantined": 0, "repeats": 1, "minutes_recalculated": 2, "batch_id": 46, "seconds": 0.09}
+{"progress": 46, "rows": 118, "ms": {"triggerExecution": 261, "queryPlanning": 18, "getBatch": 17, "commitOffsets": 20, "latestOffset": 43, "addBatch": 139, "walCommit": 20}}
+{"files": 1, "data_lines": 57, "events_new": 57, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 47, "seconds": 0.08}
+{"progress": 47, "rows": 58, "ms": {"triggerExecution": 257, "queryPlanning": 22, "getBatch": 17, "commitOffsets": 23, "latestOffset": 39, "addBatch": 133, "walCommit": 21}}
+{"files": 1, "data_lines": 86, "events_new": 86, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 48, "seconds": 0.09}
+{"progress": 48, "rows": 87, "ms": {"triggerExecution": 267, "queryPlanning": 20, "getBatch": 18, "commitOffsets": 22, "latestOffset": 40, "addBatch": 140, "walCommit": 25}}
+{"files": 1, "data_lines": 86, "events_new": 86, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 49, "seconds": 0.09}
+{"progress": 49, "rows": 87, "ms": {"triggerExecution": 306, "queryPlanning": 27, "getBatch": 19, "commitOffsets": 23, "latestOffset": 60, "addBatch": 147, "walCommit": 27}}
+{"files": 1, "data_lines": 61, "events_new": 61, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 50, "seconds": 0.08}
+{"progress": 50, "rows": 62, "ms": {"triggerExecution": 261, "queryPlanning": 24, "getBatch": 19, "commitOffsets": 25, "latestOffset": 37, "addBatch": 131, "walCommit": 22}}
+{"files": 1, "data_lines": 50, "events_new": 50, "quarantined": 0, "repeats": 0, "minutes_recalculated": 2, "batch_id": 51, "seconds": 0.09}
+{"progress": 51, "rows": 51, "ms": {"triggerExecution": 286, "queryPlanning": 26, "getBatch": 18, "commitOffsets": 25, "latestOffset": 45, "addBatch": 140, "walCommit": 28}}
+{"files": 1, "data_lines": 47, "events_new": 43, "quarantined": 0, "repeats": 4, "minutes_recalculated": 3, "batch_id": 52, "seconds": 0.08}
+{"progress": 52, "rows": 48, "ms": {"triggerExecution": 262, "queryPlanning": 20, "getBatch": 17, "commitOffsets": 23, "latestOffset": 54, "addBatch": 124, "walCommit": 23}}
+{"files": 1, "data_lines": 98, "events_new": 97, "quarantined": 1, "repeats": 0, "minutes_recalculated": 5, "batch_id": 53, "seconds": 0.09}
+{"progress": 53, "rows": 99, "ms": {"triggerExecution": 263, "queryPlanning": 20, "getBatch": 17, "commitOffsets": 23, "latestOffset": 41, "addBatch": 137, "walCommit": 22}}
+{"files": 1, "data_lines": 105, "events_new": 105, "quarantined": 0, "repeats": 0, "minutes_recalculated": 6, "batch_id": 54, "seconds": 0.09}
+{"progress": 54, "rows": 106, "ms": {"triggerExecution": 279, "queryPlanning": 21, "getBatch": 18, "commitOffsets": 26, "latestOffset": 54, "addBatch": 134, "walCommit": 25}}
+{"files": 1, "data_lines": 87, "events_new": 87, "quarantined": 0, "repeats": 0, "minutes_recalculated": 4, "batch_id": 55, "seconds": 0.1}
+{"progress": 55, "rows": 88, "ms": {"triggerExecution": 274, "queryPlanning": 20, "getBatch": 19, "commitOffsets": 22, "latestOffset": 44, "addBatch": 143, "walCommit": 23}}
+{"files": 1, "data_lines": 56, "events_new": 56, "quarantined": 0, "repeats": 0, "minutes_recalculated": 3, "batch_id": 56, "seconds": 0.1}
+{"progress": 56, "rows": 57, "ms": {"triggerExecution": 332, "queryPlanning": 29, "getBatch": 26, "commitOffsets": 26, "latestOffset": 49, "addBatch": 165, "walCommit": 35}}
+{"files": 1, "data_lines": 50, "events_new": 49, "quarantined": 0, "repeats": 1, "minutes_recalculated": 3, "batch_id": 57, "seconds": 0.09}
+{"progress": 57, "rows": 51, "ms": {"triggerExecution": 272, "queryPlanning": 21, "getBatch": 17, "commitOffsets": 23, "latestOffset": 54, "addBatch": 134, "walCommit": 21}}

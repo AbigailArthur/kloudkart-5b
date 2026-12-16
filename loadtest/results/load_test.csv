@@ -1,0 +1,9 @@
+run,rate_asked_events_s,generator_achieved_events_s,rows_written,files,rows_per_file,pipeline_absorbed_events_s,caught_up_seconds_after_feed,freshness_median_s,freshness_p95_s,freshness_max_s,files_over_30_s,median_s_first_half,median_s_second_half,batches,rows_per_batch_median,trigger_ms_median,addbatch_ms_median,latestoffset_ms_median,falling_behind_warnings,ledger_lines,events_new,repeats,quarantined,reconciles,spark_cpu_pct_avg,spark_cpu_pct_max,spark_mem_mib_max,db_cpu_pct_avg,cpus,memory_gb,verdict
+26,26,26,4718,60,79,26,0,1.19,2.18,4.78,0,1.32,1.13,58,87,306,161,48,1,4718,4676,38,4,True,26,197.96,1386,2,2,4,ok
+78,78,78,14077,181,78,78,0,1.47,2.34,5.14,0,1.56,1.36,89,156,334,174,61,2,14077,13903,161,13,True,49,152.6,1319,3,2,4,ok
+flash:156,156,156,28136,159,177,156,3,1.32,2.29,7.00,0,1.44,1.17,89,320,348,189,60,1,28136,27992,122,22,True,47,195.75,1430,2,2,4,ok
+260,260,260,46849,587,80,259,3,1.59,4.02,11.42,0,1.73,1.43,88,525,565,325,103,2,46849,46323,488,38,True,77,193.34,1027,6,2,4,ok
+780,780,780,140467,1738,81,774,3,2.52,8.49,10.55,0,3.41,2.07,79,1591,1418,861,259,15,140467,138942,1399,126,True,96,196.12,1063,8,2,4,ok
+2600,2600,2600,468007,5781,81,1086,253,142.69,241.38,252.73,5548,78.84,194.71,117,4085,3141,2070,37,115,468007,463023,4574,410,True,106,200.91,1438,23,2,4,freshness broke
+1300,1300,1300,234026,2895,81,1175,23,18.77,21.17,22.28,0,17.88,19.35,63,4031,2822,1690,38,59,234026,231478,2355,193,True,127,211.67,1064,11,2,4,ok
+1800,1800,1800,324058,4011,81,1108,115,68.06,110.06,113.76,3540,46.88,95.71,82,4071,3073,1946,40,80,324058,320570,3213,275,True,111,194.33,1335,20,2,4,freshness broke

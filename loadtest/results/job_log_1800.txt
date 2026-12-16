@@ -1,0 +1,295 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 09:41:48 INFO SparkContext: Running Spark version 4.1.3
+26/12/16 09:41:48 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 09:41:48 INFO SparkContext: Java version 17.0.19+10
+26/12/16 09:41:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 09:41:48 INFO ResourceUtils: ==============================================================
+26/12/16 09:41:48 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 09:41:48 INFO ResourceUtils: ==============================================================
+26/12/16 09:41:48 INFO SparkContext: Submitted application: stream-events
+26/12/16 09:41:48 INFO SecurityManager: Changing view acls to: spark
+26/12/16 09:41:48 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 09:41:48 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 09:41:48 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 09:41:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 09:41:48 INFO Utils: Successfully started service 'sparkDriver' on port 35753.
+26/12/16 09:41:48 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 09:41:48 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 09:41:48 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 09:41:48 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 09:41:48 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 09:41:48 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0d1b8b0d-a53b-4b20-9316-eac0fac68996
+26/12/16 09:41:49 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 09:41:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 09:41:49 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 09:41:49 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 09:41:49 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 09:41:49 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 09:41:49 INFO SecurityManager: Changing view acls to: spark
+26/12/16 09:41:49 INFO SecurityManager: Changing modify acls to: spark
+26/12/16 09:41:49 INFO SecurityManager: Changing view acls groups to: spark
+26/12/16 09:41:49 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/16 09:41:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 09:41:49 INFO Executor: Starting executor ID driver on host ee31e416c7af
+26/12/16 09:41:49 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 09:41:49 INFO Executor: Java version 17.0.19+10
+26/12/16 09:41:49 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 09:41:49 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3424743f for default.
+26/12/16 09:41:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37001.
+26/12/16 09:41:49 INFO NettyBlockTransferService: Server created on ee31e416c7af:37001
+26/12/16 09:41:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 09:41:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ee31e416c7af, 37001, None)
+26/12/16 09:41:49 INFO BlockManagerMasterEndpoint: Registering block manager ee31e416c7af:37001 with 1048.8 MiB RAM, BlockManagerId(driver, ee31e416c7af, 37001, None)
+26/12/16 09:41:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ee31e416c7af, 37001, None)
+26/12/16 09:41:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ee31e416c7af, 37001, None)
+reading /opt/kloudkart/landing/live, checkpoint /opt/kloudkart/state/stream_events, archive /opt/kloudkart/landing/archive
+26/12/16 09:41:55 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+{"files": 19, "data_lines": 1520, "events_new": 1508, "quarantined": 2, "repeats": 10, "minutes_recalculated": 28, "batch_id": 0, "seconds": 5.1}
+26/12/16 09:42:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 8704 milliseconds
+{"progress": 0, "rows": 1539, "ms": {"triggerExecution": 8675, "queryPlanning": 1184, "getBatch": 212, "commitOffsets": 276, "latestOffset": 163, "addBatch": 6777, "walCommit": 38}}
+{"files": 50, "data_lines": 4019, "events_new": 3975, "quarantined": 4, "repeats": 40, "minutes_recalculated": 40, "batch_id": 1, "seconds": 1.94}
+26/12/16 09:42:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 6013 milliseconds
+{"progress": 1, "rows": 4066, "ms": {"triggerExecution": 6011, "queryPlanning": 187, "getBatch": 1992, "commitOffsets": 32, "latestOffset": 1601, "addBatch": 2147, "walCommit": 40}}
+{"files": 50, "data_lines": 3883, "events_new": 3832, "quarantined": 5, "repeats": 46, "minutes_recalculated": 34, "batch_id": 2, "seconds": 2.15}
+26/12/16 09:42:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4287 milliseconds
+{"progress": 2, "rows": 3931, "ms": {"triggerExecution": 4286, "queryPlanning": 119, "getBatch": 1600, "commitOffsets": 33, "latestOffset": 51, "addBatch": 2374, "walCommit": 101}}
+{"files": 50, "data_lines": 3777, "events_new": 3726, "quarantined": 2, "repeats": 49, "minutes_recalculated": 33, "batch_id": 3, "seconds": 1.74}
+26/12/16 09:42:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4099 milliseconds
+{"progress": 3, "rows": 3827, "ms": {"triggerExecution": 4098, "queryPlanning": 100, "getBatch": 1787, "commitOffsets": 30, "latestOffset": 78, "addBatch": 1977, "walCommit": 117}}
+{"files": 50, "data_lines": 3937, "events_new": 3881, "quarantined": 5, "repeats": 51, "minutes_recalculated": 35, "batch_id": 4, "seconds": 1.85}
+26/12/16 09:42:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4516 milliseconds
+{"progress": 4, "rows": 3985, "ms": {"triggerExecution": 4515, "queryPlanning": 138, "getBatch": 1993, "commitOffsets": 48, "latestOffset": 81, "addBatch": 2132, "walCommit": 108}}
+26/12/16 09:42:28 WARN FileStreamSource: Listed 473 file(s) in 3195 ms
+{"files": 50, "data_lines": 3993, "events_new": 3952, "quarantined": 3, "repeats": 38, "minutes_recalculated": 36, "batch_id": 5, "seconds": 1.72}
+26/12/16 09:42:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 6665 milliseconds
+{"progress": 5, "rows": 4043, "ms": {"triggerExecution": 6664, "queryPlanning": 184, "getBatch": 1204, "commitOffsets": 30, "latestOffset": 3234, "addBatch": 1970, "walCommit": 32}}
+{"files": 50, "data_lines": 4134, "events_new": 4084, "quarantined": 4, "repeats": 46, "minutes_recalculated": 40, "batch_id": 6, "seconds": 1.78}
+26/12/16 09:42:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3519 milliseconds
+{"progress": 6, "rows": 4184, "ms": {"triggerExecution": 3517, "queryPlanning": 89, "getBatch": 1320, "commitOffsets": 30, "latestOffset": 37, "addBatch": 1976, "walCommit": 57}}
+{"files": 50, "data_lines": 3832, "events_new": 3787, "quarantined": 5, "repeats": 40, "minutes_recalculated": 33, "batch_id": 7, "seconds": 1.54}
+26/12/16 09:42:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3160 milliseconds
+{"progress": 7, "rows": 3881, "ms": {"triggerExecution": 3158, "queryPlanning": 76, "getBatch": 1192, "commitOffsets": 32, "latestOffset": 55, "addBatch": 1742, "walCommit": 55}}
+{"files": 50, "data_lines": 4054, "events_new": 4014, "quarantined": 4, "repeats": 36, "minutes_recalculated": 43, "batch_id": 8, "seconds": 1.61}
+26/12/16 09:42:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3391 milliseconds
+{"progress": 8, "rows": 4102, "ms": {"triggerExecution": 3390, "queryPlanning": 73, "getBatch": 1362, "commitOffsets": 29, "latestOffset": 46, "addBatch": 1788, "walCommit": 86}}
+{"files": 50, "data_lines": 4109, "events_new": 4059, "quarantined": 0, "repeats": 50, "minutes_recalculated": 37, "batch_id": 9, "seconds": 2.17}
+26/12/16 09:42:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3735 milliseconds
+{"progress": 9, "rows": 4156, "ms": {"triggerExecution": 3734, "queryPlanning": 77, "getBatch": 1034, "commitOffsets": 43, "latestOffset": 139, "addBatch": 2350, "walCommit": 86}}
+{"files": 50, "data_lines": 4233, "events_new": 4187, "quarantined": 3, "repeats": 43, "minutes_recalculated": 38, "batch_id": 10, "seconds": 1.83}
+26/12/16 09:42:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4278 milliseconds
+{"progress": 10, "rows": 4282, "ms": {"triggerExecution": 4277, "queryPlanning": 97, "getBatch": 1892, "commitOffsets": 43, "latestOffset": 88, "addBatch": 2052, "walCommit": 98}}
+{"files": 50, "data_lines": 4076, "events_new": 4051, "quarantined": 0, "repeats": 25, "minutes_recalculated": 41, "batch_id": 11, "seconds": 1.98}
+26/12/16 09:42:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3949 milliseconds
+{"progress": 11, "rows": 4122, "ms": {"triggerExecution": 3947, "queryPlanning": 86, "getBatch": 1310, "commitOffsets": 47, "latestOffset": 87, "addBatch": 2359, "walCommit": 50}}
+{"files": 50, "data_lines": 3810, "events_new": 3780, "quarantined": 4, "repeats": 26, "minutes_recalculated": 36, "batch_id": 12, "seconds": 1.41}
+26/12/16 09:42:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3105 milliseconds
+{"progress": 12, "rows": 3859, "ms": {"triggerExecution": 3103, "queryPlanning": 52, "getBatch": 1288, "commitOffsets": 38, "latestOffset": 59, "addBatch": 1584, "walCommit": 74}}
+{"files": 23, "data_lines": 1823, "events_new": 1808, "quarantined": 0, "repeats": 15, "minutes_recalculated": 29, "batch_id": 13, "seconds": 0.87}
+{"progress": 13, "rows": 1845, "ms": {"triggerExecution": 1591, "queryPlanning": 52, "getBatch": 367, "commitOffsets": 37, "latestOffset": 50, "addBatch": 999, "walCommit": 83}}
+26/12/16 09:43:03 WARN FileStreamSource: Listed 791 file(s) in 4869 ms
+{"files": 50, "data_lines": 4013, "events_new": 3978, "quarantined": 3, "repeats": 32, "minutes_recalculated": 37, "batch_id": 14, "seconds": 1.43}
+26/12/16 09:43:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 7280 milliseconds
+{"progress": 14, "rows": 4062, "ms": {"triggerExecution": 7279, "queryPlanning": 46, "getBatch": 706, "commitOffsets": 36, "latestOffset": 4900, "addBatch": 1556, "walCommit": 30}}
+{"files": 50, "data_lines": 3773, "events_new": 3732, "quarantined": 8, "repeats": 33, "minutes_recalculated": 34, "batch_id": 15, "seconds": 1.5}
+26/12/16 09:43:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2913 milliseconds
+{"progress": 15, "rows": 3822, "ms": {"triggerExecution": 2912, "queryPlanning": 64, "getBatch": 999, "commitOffsets": 37, "latestOffset": 59, "addBatch": 1703, "walCommit": 46}}
+{"files": 50, "data_lines": 3848, "events_new": 3809, "quarantined": 1, "repeats": 38, "minutes_recalculated": 35, "batch_id": 16, "seconds": 1.39}
+26/12/16 09:43:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2820 milliseconds
+{"progress": 16, "rows": 3898, "ms": {"triggerExecution": 2819, "queryPlanning": 44, "getBatch": 1091, "commitOffsets": 51, "latestOffset": 44, "addBatch": 1535, "walCommit": 51}}
+{"files": 50, "data_lines": 4383, "events_new": 4330, "quarantined": 6, "repeats": 47, "minutes_recalculated": 33, "batch_id": 17, "seconds": 1.49}
+26/12/16 09:43:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3135 milliseconds
+{"progress": 17, "rows": 4433, "ms": {"triggerExecution": 3134, "queryPlanning": 63, "getBatch": 1188, "commitOffsets": 26, "latestOffset": 55, "addBatch": 1690, "walCommit": 85}}
+{"files": 50, "data_lines": 4078, "events_new": 4026, "quarantined": 8, "repeats": 44, "minutes_recalculated": 33, "batch_id": 18, "seconds": 1.55}
+26/12/16 09:43:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2914 milliseconds
+{"progress": 18, "rows": 4127, "ms": {"triggerExecution": 2913, "queryPlanning": 60, "getBatch": 1019, "commitOffsets": 37, "latestOffset": 39, "addBatch": 1688, "walCommit": 66}}
+{"files": 50, "data_lines": 4190, "events_new": 4142, "quarantined": 7, "repeats": 41, "minutes_recalculated": 33, "batch_id": 19, "seconds": 1.59}
+26/12/16 09:43:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3039 milliseconds
+{"progress": 19, "rows": 4240, "ms": {"triggerExecution": 3038, "queryPlanning": 50, "getBatch": 1001, "commitOffsets": 39, "latestOffset": 173, "addBatch": 1728, "walCommit": 42}}
+{"files": 50, "data_lines": 4006, "events_new": 3957, "quarantined": 2, "repeats": 47, "minutes_recalculated": 39, "batch_id": 20, "seconds": 2.65}
+26/12/16 09:43:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4738 milliseconds
+{"progress": 20, "rows": 4056, "ms": {"triggerExecution": 4737, "queryPlanning": 116, "getBatch": 1546, "commitOffsets": 42, "latestOffset": 47, "addBatch": 2924, "walCommit": 57}}
+{"files": 50, "data_lines": 3878, "events_new": 3833, "quarantined": 1, "repeats": 44, "minutes_recalculated": 41, "batch_id": 21, "seconds": 2.43}
+26/12/16 09:43:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 4453 milliseconds
+{"progress": 21, "rows": 3928, "ms": {"triggerExecution": 4452, "queryPlanning": 76, "getBatch": 1539, "commitOffsets": 34, "latestOffset": 43, "addBatch": 2698, "walCommit": 56}}
+{"files": 50, "data_lines": 3911, "events_new": 3849, "quarantined": 1, "repeats": 61, "minutes_recalculated": 39, "batch_id": 22, "seconds": 1.56}
+26/12/16 09:43:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3225 milliseconds
+{"progress": 22, "rows": 3961, "ms": {"triggerExecution": 3224, "queryPlanning": 48, "getBatch": 1324, "commitOffsets": 34, "latestOffset": 47, "addBatch": 1685, "walCommit": 81}}
+{"files": 50, "data_lines": 4138, "events_new": 4106, "quarantined": 2, "repeats": 30, "minutes_recalculated": 34, "batch_id": 23, "seconds": 1.52}
+26/12/16 09:43:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3103 milliseconds
+{"progress": 23, "rows": 4188, "ms": {"triggerExecution": 3101, "queryPlanning": 56, "getBatch": 1174, "commitOffsets": 28, "latestOffset": 104, "addBatch": 1693, "walCommit": 42}}
+{"files": 50, "data_lines": 3995, "events_new": 3931, "quarantined": 8, "repeats": 56, "minutes_recalculated": 37, "batch_id": 24, "seconds": 1.6}
+26/12/16 09:43:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2883 milliseconds
+{"progress": 24, "rows": 4043, "ms": {"triggerExecution": 2882, "queryPlanning": 78, "getBatch": 913, "commitOffsets": 33, "latestOffset": 35, "addBatch": 1780, "walCommit": 33}}
+{"files": 50, "data_lines": 3961, "events_new": 3911, "quarantined": 3, "repeats": 47, "minutes_recalculated": 41, "batch_id": 25, "seconds": 1.77}
+26/12/16 09:43:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3194 milliseconds
+{"progress": 25, "rows": 4010, "ms": {"triggerExecution": 3193, "queryPlanning": 54, "getBatch": 1125, "commitOffsets": 27, "latestOffset": 36, "addBatch": 1904, "walCommit": 42}}
+{"files": 50, "data_lines": 3967, "events_new": 3921, "quarantined": 5, "repeats": 41, "minutes_recalculated": 35, "batch_id": 26, "seconds": 1.69}
+26/12/16 09:43:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2846 milliseconds
+{"progress": 26, "rows": 4017, "ms": {"triggerExecution": 2844, "queryPlanning": 44, "getBatch": 887, "commitOffsets": 51, "latestOffset": 36, "addBatch": 1789, "walCommit": 33}}
+{"files": 50, "data_lines": 4134, "events_new": 4103, "quarantined": 2, "repeats": 29, "minutes_recalculated": 38, "batch_id": 27, "seconds": 1.55}
+26/12/16 09:43:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2693 milliseconds
+{"progress": 27, "rows": 4183, "ms": {"triggerExecution": 2692, "queryPlanning": 55, "getBatch": 811, "commitOffsets": 29, "latestOffset": 77, "addBatch": 1660, "walCommit": 54}}
+{"files": 46, "data_lines": 3923, "events_new": 3887, "quarantined": 5, "repeats": 31, "minutes_recalculated": 33, "batch_id": 28, "seconds": 1.5}
+26/12/16 09:43:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2677 milliseconds
+{"progress": 28, "rows": 3969, "ms": {"triggerExecution": 2676, "queryPlanning": 53, "getBatch": 884, "commitOffsets": 27, "latestOffset": 37, "addBatch": 1607, "walCommit": 64}}
+26/12/16 09:43:58 WARN FileStreamSource: Listed 1190 file(s) in 7494 ms
+{"files": 50, "data_lines": 4372, "events_new": 4330, "quarantined": 5, "repeats": 37, "minutes_recalculated": 45, "batch_id": 29, "seconds": 1.56}
+26/12/16 09:44:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 10243 milliseconds
+{"progress": 29, "rows": 4421, "ms": {"triggerExecution": 10243, "queryPlanning": 39, "getBatch": 845, "commitOffsets": 26, "latestOffset": 7601, "addBatch": 1701, "walCommit": 28}}
+{"files": 50, "data_lines": 4310, "events_new": 4272, "quarantined": 2, "repeats": 36, "minutes_recalculated": 44, "batch_id": 30, "seconds": 1.68}
+26/12/16 09:44:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2730 milliseconds
+{"progress": 30, "rows": 4359, "ms": {"triggerExecution": 2728, "queryPlanning": 64, "getBatch": 733, "commitOffsets": 26, "latestOffset": 34, "addBatch": 1837, "walCommit": 29}}
+{"files": 50, "data_lines": 4098, "events_new": 4052, "quarantined": 6, "repeats": 40, "minutes_recalculated": 34, "batch_id": 31, "seconds": 1.8}
+26/12/16 09:44:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2861 milliseconds
+{"progress": 31, "rows": 4148, "ms": {"triggerExecution": 2860, "queryPlanning": 65, "getBatch": 752, "commitOffsets": 30, "latestOffset": 31, "addBatch": 1946, "walCommit": 29}}
+{"files": 50, "data_lines": 4148, "events_new": 4111, "quarantined": 1, "repeats": 36, "minutes_recalculated": 42, "batch_id": 32, "seconds": 1.6}
+26/12/16 09:44:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2700 milliseconds
+{"progress": 32, "rows": 4197, "ms": {"triggerExecution": 2699, "queryPlanning": 43, "getBatch": 809, "commitOffsets": 30, "latestOffset": 34, "addBatch": 1736, "walCommit": 42}}
+{"files": 50, "data_lines": 4052, "events_new": 4024, "quarantined": 3, "repeats": 25, "minutes_recalculated": 40, "batch_id": 33, "seconds": 1.75}
+26/12/16 09:44:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3009 milliseconds
+{"progress": 33, "rows": 4101, "ms": {"triggerExecution": 3008, "queryPlanning": 43, "getBatch": 984, "commitOffsets": 34, "latestOffset": 44, "addBatch": 1843, "walCommit": 58}}
+{"files": 50, "data_lines": 3938, "events_new": 3891, "quarantined": 3, "repeats": 44, "minutes_recalculated": 41, "batch_id": 34, "seconds": 1.57}
+26/12/16 09:44:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2894 milliseconds
+{"progress": 34, "rows": 3987, "ms": {"triggerExecution": 2893, "queryPlanning": 56, "getBatch": 1050, "commitOffsets": 28, "latestOffset": 38, "addBatch": 1677, "walCommit": 40}}
+{"files": 50, "data_lines": 4151, "events_new": 4103, "quarantined": 3, "repeats": 45, "minutes_recalculated": 34, "batch_id": 35, "seconds": 1.64}
+26/12/16 09:44:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2948 milliseconds
+{"progress": 35, "rows": 4200, "ms": {"triggerExecution": 2946, "queryPlanning": 46, "getBatch": 1042, "commitOffsets": 29, "latestOffset": 39, "addBatch": 1736, "walCommit": 52}}
+{"files": 50, "data_lines": 4081, "events_new": 4033, "quarantined": 5, "repeats": 43, "minutes_recalculated": 36, "batch_id": 36, "seconds": 1.83}
+26/12/16 09:44:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3010 milliseconds
+{"progress": 36, "rows": 4131, "ms": {"triggerExecution": 3009, "queryPlanning": 36, "getBatch": 936, "commitOffsets": 26, "latestOffset": 32, "addBatch": 1943, "walCommit": 32}}
+{"files": 50, "data_lines": 4200, "events_new": 4156, "quarantined": 3, "repeats": 41, "minutes_recalculated": 33, "batch_id": 37, "seconds": 1.64}
+26/12/16 09:44:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2732 milliseconds
+{"progress": 37, "rows": 4250, "ms": {"triggerExecution": 2731, "queryPlanning": 36, "getBatch": 879, "commitOffsets": 28, "latestOffset": 30, "addBatch": 1723, "walCommit": 32}}
+{"files": 50, "data_lines": 3968, "events_new": 3928, "quarantined": 2, "repeats": 38, "minutes_recalculated": 39, "batch_id": 38, "seconds": 1.64}
+26/12/16 09:44:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2855 milliseconds
+{"progress": 38, "rows": 4018, "ms": {"triggerExecution": 2853, "queryPlanning": 39, "getBatch": 950, "commitOffsets": 33, "latestOffset": 31, "addBatch": 1767, "walCommit": 31}}
+{"files": 50, "data_lines": 4239, "events_new": 4195, "quarantined": 1, "repeats": 43, "minutes_recalculated": 35, "batch_id": 39, "seconds": 1.97}
+26/12/16 09:44:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3460 milliseconds
+{"progress": 39, "rows": 4289, "ms": {"triggerExecution": 3459, "queryPlanning": 56, "getBatch": 1021, "commitOffsets": 29, "latestOffset": 203, "addBatch": 2107, "walCommit": 40}}
+{"files": 50, "data_lines": 3952, "events_new": 3899, "quarantined": 3, "repeats": 50, "minutes_recalculated": 37, "batch_id": 40, "seconds": 1.6}
+26/12/16 09:44:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2919 milliseconds
+{"progress": 40, "rows": 4002, "ms": {"triggerExecution": 2918, "queryPlanning": 33, "getBatch": 1108, "commitOffsets": 27, "latestOffset": 33, "addBatch": 1675, "walCommit": 38}}
+{"files": 50, "data_lines": 3793, "events_new": 3745, "quarantined": 5, "repeats": 43, "minutes_recalculated": 39, "batch_id": 41, "seconds": 1.58}
+26/12/16 09:44:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2818 milliseconds
+{"progress": 41, "rows": 3841, "ms": {"triggerExecution": 2817, "queryPlanning": 50, "getBatch": 972, "commitOffsets": 27, "latestOffset": 31, "addBatch": 1704, "walCommit": 30}}
+{"files": 50, "data_lines": 3978, "events_new": 3926, "quarantined": 2, "repeats": 50, "minutes_recalculated": 39, "batch_id": 42, "seconds": 1.63}
+26/12/16 09:44:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2873 milliseconds
+{"progress": 42, "rows": 4027, "ms": {"triggerExecution": 2873, "queryPlanning": 35, "getBatch": 910, "commitOffsets": 34, "latestOffset": 35, "addBatch": 1777, "walCommit": 78}}
+{"files": 50, "data_lines": 3836, "events_new": 3796, "quarantined": 2, "repeats": 38, "minutes_recalculated": 37, "batch_id": 43, "seconds": 1.5}
+26/12/16 09:44:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2559 milliseconds
+{"progress": 43, "rows": 3886, "ms": {"triggerExecution": 2558, "queryPlanning": 33, "getBatch": 827, "commitOffsets": 35, "latestOffset": 36, "addBatch": 1589, "walCommit": 36}}
+{"files": 50, "data_lines": 4159, "events_new": 4124, "quarantined": 1, "repeats": 34, "minutes_recalculated": 40, "batch_id": 44, "seconds": 1.51}
+26/12/16 09:44:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2800 milliseconds
+{"progress": 44, "rows": 4207, "ms": {"triggerExecution": 2799, "queryPlanning": 31, "getBatch": 1063, "commitOffsets": 37, "latestOffset": 40, "addBatch": 1592, "walCommit": 33}}
+{"files": 50, "data_lines": 3865, "events_new": 3835, "quarantined": 3, "repeats": 27, "minutes_recalculated": 35, "batch_id": 45, "seconds": 1.49}
+26/12/16 09:44:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3075 milliseconds
+{"progress": 45, "rows": 3914, "ms": {"triggerExecution": 3073, "queryPlanning": 84, "getBatch": 1289, "commitOffsets": 29, "latestOffset": 38, "addBatch": 1592, "walCommit": 33}}
+{"files": 50, "data_lines": 4285, "events_new": 4222, "quarantined": 4, "repeats": 59, "minutes_recalculated": 32, "batch_id": 46, "seconds": 1.51}
+26/12/16 09:44:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2664 milliseconds
+{"progress": 46, "rows": 4333, "ms": {"triggerExecution": 2663, "queryPlanning": 37, "getBatch": 931, "commitOffsets": 27, "latestOffset": 36, "addBatch": 1595, "walCommit": 34}}
+{"files": 50, "data_lines": 4425, "events_new": 4391, "quarantined": 3, "repeats": 31, "minutes_recalculated": 45, "batch_id": 47, "seconds": 1.92}
+26/12/16 09:44:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2906 milliseconds
+{"progress": 47, "rows": 4473, "ms": {"triggerExecution": 2905, "queryPlanning": 55, "getBatch": 746, "commitOffsets": 29, "latestOffset": 29, "addBatch": 2008, "walCommit": 35}}
+{"files": 50, "data_lines": 4038, "events_new": 3994, "quarantined": 3, "repeats": 41, "minutes_recalculated": 36, "batch_id": 48, "seconds": 1.85}
+26/12/16 09:44:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2849 milliseconds
+{"progress": 48, "rows": 4088, "ms": {"triggerExecution": 2848, "queryPlanning": 30, "getBatch": 751, "commitOffsets": 35, "latestOffset": 34, "addBatch": 1953, "walCommit": 43}}
+{"files": 50, "data_lines": 3793, "events_new": 3749, "quarantined": 5, "repeats": 39, "minutes_recalculated": 33, "batch_id": 49, "seconds": 1.69}
+26/12/16 09:44:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2853 milliseconds
+{"progress": 49, "rows": 3843, "ms": {"triggerExecution": 2852, "queryPlanning": 36, "getBatch": 774, "commitOffsets": 29, "latestOffset": 94, "addBatch": 1841, "walCommit": 75}}
+{"files": 50, "data_lines": 4199, "events_new": 4144, "quarantined": 2, "repeats": 53, "minutes_recalculated": 33, "batch_id": 50, "seconds": 1.91}
+26/12/16 09:45:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3400 milliseconds
+{"progress": 50, "rows": 4248, "ms": {"triggerExecution": 3399, "queryPlanning": 75, "getBatch": 1176, "commitOffsets": 51, "latestOffset": 32, "addBatch": 2028, "walCommit": 34}}
+{"files": 44, "data_lines": 3579, "events_new": 3539, "quarantined": 4, "repeats": 36, "minutes_recalculated": 34, "batch_id": 51, "seconds": 1.54}
+26/12/16 09:45:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2489 milliseconds
+{"progress": 51, "rows": 3623, "ms": {"triggerExecution": 2488, "queryPlanning": 44, "getBatch": 677, "commitOffsets": 29, "latestOffset": 54, "addBatch": 1640, "walCommit": 40}}
+26/12/16 09:45:15 WARN FileStreamSource: Listed 1526 file(s) in 10432 ms
+{"files": 50, "data_lines": 3882, "events_new": 3841, "quarantined": 2, "repeats": 39, "minutes_recalculated": 40, "batch_id": 52, "seconds": 1.81}
+26/12/16 09:45:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 13170 milliseconds
+{"progress": 52, "rows": 3932, "ms": {"triggerExecution": 13169, "queryPlanning": 30, "getBatch": 723, "commitOffsets": 37, "latestOffset": 10463, "addBatch": 1883, "walCommit": 29}}
+{"files": 50, "data_lines": 4102, "events_new": 4055, "quarantined": 2, "repeats": 45, "minutes_recalculated": 34, "batch_id": 53, "seconds": 1.85}
+26/12/16 09:45:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2787 milliseconds
+{"progress": 53, "rows": 4152, "ms": {"triggerExecution": 2786, "queryPlanning": 32, "getBatch": 713, "commitOffsets": 38, "latestOffset": 35, "addBatch": 1934, "walCommit": 33}}
+{"files": 50, "data_lines": 4284, "events_new": 4248, "quarantined": 3, "repeats": 33, "minutes_recalculated": 37, "batch_id": 54, "seconds": 2.01}
+26/12/16 09:45:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2997 milliseconds
+{"progress": 54, "rows": 4332, "ms": {"triggerExecution": 2996, "queryPlanning": 45, "getBatch": 740, "commitOffsets": 36, "latestOffset": 42, "addBatch": 2092, "walCommit": 37}}
+{"files": 50, "data_lines": 3821, "events_new": 3771, "quarantined": 4, "repeats": 46, "minutes_recalculated": 32, "batch_id": 55, "seconds": 1.91}
+26/12/16 09:45:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3068 milliseconds
+{"progress": 55, "rows": 3870, "ms": {"triggerExecution": 3067, "queryPlanning": 29, "getBatch": 940, "commitOffsets": 29, "latestOffset": 40, "addBatch": 1985, "walCommit": 43}}
+{"files": 50, "data_lines": 4200, "events_new": 4153, "quarantined": 2, "repeats": 45, "minutes_recalculated": 33, "batch_id": 56, "seconds": 2.18}
+26/12/16 09:45:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3058 milliseconds
+{"progress": 56, "rows": 4249, "ms": {"triggerExecution": 3057, "queryPlanning": 41, "getBatch": 668, "commitOffsets": 25, "latestOffset": 32, "addBatch": 2258, "walCommit": 31}}
+{"files": 50, "data_lines": 3867, "events_new": 3829, "quarantined": 0, "repeats": 38, "minutes_recalculated": 35, "batch_id": 57, "seconds": 2.35}
+26/12/16 09:45:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3189 milliseconds
+{"progress": 57, "rows": 3916, "ms": {"triggerExecution": 3188, "queryPlanning": 33, "getBatch": 631, "commitOffsets": 41, "latestOffset": 30, "addBatch": 2422, "walCommit": 29}}
+{"files": 50, "data_lines": 4115, "events_new": 4069, "quarantined": 6, "repeats": 40, "minutes_recalculated": 37, "batch_id": 58, "seconds": 2.23}
+26/12/16 09:45:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3581 milliseconds
+{"progress": 58, "rows": 4165, "ms": {"triggerExecution": 3580, "queryPlanning": 35, "getBatch": 1122, "commitOffsets": 30, "latestOffset": 35, "addBatch": 2312, "walCommit": 42}}
+{"files": 50, "data_lines": 3727, "events_new": 3687, "quarantined": 3, "repeats": 37, "minutes_recalculated": 37, "batch_id": 59, "seconds": 2.44}
+26/12/16 09:45:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3554 milliseconds
+{"progress": 59, "rows": 3777, "ms": {"triggerExecution": 3553, "queryPlanning": 29, "getBatch": 845, "commitOffsets": 36, "latestOffset": 88, "addBatch": 2521, "walCommit": 32}}
+{"files": 50, "data_lines": 3932, "events_new": 3897, "quarantined": 8, "repeats": 27, "minutes_recalculated": 39, "batch_id": 60, "seconds": 3.38}
+26/12/16 09:45:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 5454 milliseconds
+{"progress": 60, "rows": 3982, "ms": {"triggerExecution": 5453, "queryPlanning": 117, "getBatch": 1536, "commitOffsets": 32, "latestOffset": 30, "addBatch": 3707, "walCommit": 28}}
+{"files": 50, "data_lines": 4318, "events_new": 4263, "quarantined": 2, "repeats": 53, "minutes_recalculated": 46, "batch_id": 61, "seconds": 2.0}
+26/12/16 09:45:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3105 milliseconds
+{"progress": 61, "rows": 4368, "ms": {"triggerExecution": 3104, "queryPlanning": 33, "getBatch": 875, "commitOffsets": 28, "latestOffset": 38, "addBatch": 2082, "walCommit": 44}}
+{"files": 50, "data_lines": 4030, "events_new": 3996, "quarantined": 3, "repeats": 31, "minutes_recalculated": 38, "batch_id": 62, "seconds": 2.31}
+26/12/16 09:45:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3288 milliseconds
+{"progress": 62, "rows": 4079, "ms": {"triggerExecution": 3286, "queryPlanning": 27, "getBatch": 757, "commitOffsets": 52, "latestOffset": 29, "addBatch": 2387, "walCommit": 32}}
+{"files": 50, "data_lines": 3974, "events_new": 3945, "quarantined": 1, "repeats": 28, "minutes_recalculated": 38, "batch_id": 63, "seconds": 2.04}
+26/12/16 09:45:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3145 milliseconds
+{"progress": 63, "rows": 4023, "ms": {"triggerExecution": 3144, "queryPlanning": 31, "getBatch": 872, "commitOffsets": 32, "latestOffset": 41, "addBatch": 2129, "walCommit": 36}}
+{"files": 50, "data_lines": 4038, "events_new": 3997, "quarantined": 5, "repeats": 36, "minutes_recalculated": 35, "batch_id": 64, "seconds": 2.14}
+26/12/16 09:45:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3341 milliseconds
+{"progress": 64, "rows": 4088, "ms": {"triggerExecution": 3340, "queryPlanning": 47, "getBatch": 936, "commitOffsets": 24, "latestOffset": 37, "addBatch": 2257, "walCommit": 33}}
+{"files": 50, "data_lines": 3935, "events_new": 3882, "quarantined": 5, "repeats": 48, "minutes_recalculated": 34, "batch_id": 65, "seconds": 1.8}
+26/12/16 09:46:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3081 milliseconds
+{"progress": 65, "rows": 3985, "ms": {"triggerExecution": 3081, "queryPlanning": 39, "getBatch": 1062, "commitOffsets": 25, "latestOffset": 29, "addBatch": 1895, "walCommit": 29}}
+{"files": 50, "data_lines": 4049, "events_new": 4002, "quarantined": 4, "repeats": 43, "minutes_recalculated": 36, "batch_id": 66, "seconds": 1.76}
+26/12/16 09:46:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2984 milliseconds
+{"progress": 66, "rows": 4097, "ms": {"triggerExecution": 2983, "queryPlanning": 39, "getBatch": 959, "commitOffsets": 29, "latestOffset": 41, "addBatch": 1858, "walCommit": 54}}
+{"files": 50, "data_lines": 4063, "events_new": 4005, "quarantined": 1, "repeats": 57, "minutes_recalculated": 40, "batch_id": 67, "seconds": 2.02}
+26/12/16 09:46:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3158 milliseconds
+{"progress": 67, "rows": 4112, "ms": {"triggerExecution": 3157, "queryPlanning": 33, "getBatch": 902, "commitOffsets": 34, "latestOffset": 31, "addBatch": 2115, "walCommit": 38}}
+{"files": 50, "data_lines": 3869, "events_new": 3839, "quarantined": 2, "repeats": 28, "minutes_recalculated": 35, "batch_id": 68, "seconds": 1.73}
+26/12/16 09:46:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3007 milliseconds
+{"progress": 68, "rows": 3919, "ms": {"triggerExecution": 3006, "queryPlanning": 32, "getBatch": 1048, "commitOffsets": 33, "latestOffset": 41, "addBatch": 1810, "walCommit": 39}}
+{"files": 50, "data_lines": 3968, "events_new": 3928, "quarantined": 1, "repeats": 39, "minutes_recalculated": 34, "batch_id": 69, "seconds": 2.12}
+26/12/16 09:46:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3346 milliseconds
+{"progress": 69, "rows": 4018, "ms": {"triggerExecution": 3345, "queryPlanning": 26, "getBatch": 952, "commitOffsets": 33, "latestOffset": 84, "addBatch": 2189, "walCommit": 59}}
+{"files": 50, "data_lines": 4026, "events_new": 3996, "quarantined": 3, "repeats": 27, "minutes_recalculated": 31, "batch_id": 70, "seconds": 2.1}
+26/12/16 09:46:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3198 milliseconds
+{"progress": 70, "rows": 4074, "ms": {"triggerExecution": 3197, "queryPlanning": 30, "getBatch": 870, "commitOffsets": 28, "latestOffset": 41, "addBatch": 2180, "walCommit": 45}}
+{"files": 50, "data_lines": 4054, "events_new": 4023, "quarantined": 3, "repeats": 28, "minutes_recalculated": 37, "batch_id": 71, "seconds": 2.32}
+26/12/16 09:46:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3416 milliseconds
+{"progress": 71, "rows": 4104, "ms": {"triggerExecution": 3416, "queryPlanning": 33, "getBatch": 869, "commitOffsets": 40, "latestOffset": 34, "addBatch": 2402, "walCommit": 33}}
+{"files": 50, "data_lines": 4141, "events_new": 4107, "quarantined": 6, "repeats": 28, "minutes_recalculated": 38, "batch_id": 72, "seconds": 1.93}
+26/12/16 09:46:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2944 milliseconds
+{"progress": 72, "rows": 4190, "ms": {"triggerExecution": 2943, "queryPlanning": 24, "getBatch": 804, "commitOffsets": 27, "latestOffset": 44, "addBatch": 2002, "walCommit": 41}}
+{"files": 50, "data_lines": 4119, "events_new": 4063, "quarantined": 3, "repeats": 53, "minutes_recalculated": 37, "batch_id": 73, "seconds": 2.0}
+26/12/16 09:46:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2966 milliseconds
+{"progress": 73, "rows": 4169, "ms": {"triggerExecution": 2965, "queryPlanning": 31, "getBatch": 734, "commitOffsets": 24, "latestOffset": 41, "addBatch": 2077, "walCommit": 55}}
+{"files": 50, "data_lines": 3912, "events_new": 3876, "quarantined": 2, "repeats": 34, "minutes_recalculated": 36, "batch_id": 74, "seconds": 2.04}
+26/12/16 09:46:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2897 milliseconds
+{"progress": 74, "rows": 3961, "ms": {"triggerExecution": 2896, "queryPlanning": 24, "getBatch": 680, "commitOffsets": 28, "latestOffset": 29, "addBatch": 2105, "walCommit": 28}}
+{"files": 50, "data_lines": 4103, "events_new": 4044, "quarantined": 3, "repeats": 56, "minutes_recalculated": 29, "batch_id": 75, "seconds": 2.31}
+26/12/16 09:46:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3259 milliseconds
+{"progress": 75, "rows": 4153, "ms": {"triggerExecution": 3258, "queryPlanning": 27, "getBatch": 761, "commitOffsets": 27, "latestOffset": 33, "addBatch": 2375, "walCommit": 34}}
+{"files": 50, "data_lines": 3852, "events_new": 3815, "quarantined": 4, "repeats": 33, "minutes_recalculated": 33, "batch_id": 76, "seconds": 1.85}
+26/12/16 09:46:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2916 milliseconds
+{"progress": 76, "rows": 3902, "ms": {"triggerExecution": 2915, "queryPlanning": 70, "getBatch": 792, "commitOffsets": 26, "latestOffset": 34, "addBatch": 1946, "walCommit": 45}}
+{"files": 50, "data_lines": 4060, "events_new": 4007, "quarantined": 5, "repeats": 48, "minutes_recalculated": 32, "batch_id": 77, "seconds": 1.96}
+26/12/16 09:46:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2876 milliseconds
+{"progress": 77, "rows": 4109, "ms": {"triggerExecution": 2875, "queryPlanning": 23, "getBatch": 725, "commitOffsets": 25, "latestOffset": 32, "addBatch": 2030, "walCommit": 38}}
+{"files": 50, "data_lines": 4021, "events_new": 3981, "quarantined": 6, "repeats": 34, "minutes_recalculated": 35, "batch_id": 78, "seconds": 2.03}
+26/12/16 09:46:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2939 milliseconds
+{"progress": 78, "rows": 4071, "ms": {"triggerExecution": 2938, "queryPlanning": 33, "getBatch": 710, "commitOffsets": 28, "latestOffset": 27, "addBatch": 2110, "walCommit": 29}}
+{"files": 50, "data_lines": 3994, "events_new": 3967, "quarantined": 5, "repeats": 22, "minutes_recalculated": 38, "batch_id": 79, "seconds": 2.04}
+26/12/16 09:46:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3191 milliseconds
+{"progress": 79, "rows": 4044, "ms": {"triggerExecution": 3190, "queryPlanning": 33, "getBatch": 922, "commitOffsets": 25, "latestOffset": 57, "addBatch": 2119, "walCommit": 32}}
+{"files": 50, "data_lines": 4199, "events_new": 4150, "quarantined": 4, "repeats": 45, "minutes_recalculated": 41, "batch_id": 80, "seconds": 2.62}
+26/12/16 09:46:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3578 milliseconds
+{"progress": 80, "rows": 4248, "ms": {"triggerExecution": 3577, "queryPlanning": 32, "getBatch": 755, "commitOffsets": 43, "latestOffset": 30, "addBatch": 2686, "walCommit": 28}}
+{"files": 29, "data_lines": 2546, "events_new": 2516, "quarantined": 3, "repeats": 27, "minutes_recalculated": 33, "batch_id": 81, "seconds": 1.24}
+{"progress": 81, "rows": 2575, "ms": {"triggerExecution": 1823, "queryPlanning": 25, "getBatch": 330, "commitOffsets": 37, "latestOffset": 50, "addBatch": 1327, "walCommit": 53}}

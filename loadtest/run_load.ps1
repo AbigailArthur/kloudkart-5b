@@ -14,7 +14,9 @@ generator's record and Spark's trigger log.
 
 Steps go up until one breaks, then stop (-KeepGoing runs them all). A step
 breaks when freshness breaks (95th percentile over 30 s, or the pipeline not
-caught up -CatchUpSeconds after the feed ends) or when the generator itself
+caught up -CatchUpSeconds after the feed ends), when the pipeline falls behind
+(it absorbs less than 95% of what the generator delivered, so the backlog and
+the delay keep growing beyond a short run), or when the generator itself
 cannot keep up (it achieves less than 90% of the rate asked).
 #>
 param(
@@ -64,13 +66,13 @@ foreach ($run in $Runs) {
     $truth = Get-Content "loadtest\results\truth_$tag.json" -Raw | ConvertFrom-Json
 
     # wait for the pipeline to catch up (every landed file in the ledger)
-    $caught = ''
+    $caught = $null
     foreach ($i in 1..($CatchUpSeconds / 2)) {
         if ([int](Sql 'SELECT count(DISTINCT file_name) FROM ingest_ledger;') -ge (Landed)) {
             $caught = [math]::Round(((Get-Date).ToUniversalTime() - $feedEnded).TotalSeconds); break }
         Start-Sleep 2
     }
-    if ($caught -eq '') { $caught = "not within $CatchUpSeconds" }
+    if ($null -eq $caught) { $caught = "not within $CatchUpSeconds" }
     Stop-Job $stats; $samples = @(Receive-Job $stats); Remove-Job $stats
     Copy-Item checkpoints\stream_events.log "loadtest\results\job_log_$tag.txt"
 
@@ -109,6 +111,7 @@ FROM (SELECT file_name, sum(data_lines) AS data_lines, sum(events_new) AS events
              ([double]$nano / 1e9), [math]::Round([double]$mem / 1GB, 2))
     $broke = @()
     if ($caught -is [string] -or [double]$m[2] -gt 30) { $broke += 'freshness broke' }
+    if ($achieved -and [double]$m[0] -lt 0.95 * [double]$achieved) { $broke += 'pipeline falling behind' }
     if (-not $achieved -or [double]$achieved -lt 0.9 * $rate) { $broke += 'generator could not keep up' }
     $verdict = if ($broke) { $broke -join ' and ' } else { 'ok' }
     [IO.File]::AppendAllText((Join-Path (Get-Location) $csv), (($row + $verdict) -join ',') + "`n", $utf8)
