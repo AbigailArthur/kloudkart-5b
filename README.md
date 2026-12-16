@@ -117,7 +117,7 @@ the order the work was done, not by the stages above; this is the mapping.
 | 6. Load test | done | 5bc4ba0, 71a6ce1 | `loadtest/results/load_test.csv`, ADR 0007 |
 | 7. Drills | done (a cold run by a second person is post-mortem action 3) | 910cf53 (labelled "Stage 5"), 335707c | `runbook.md`, `postmortem.md`, `evidence/drills/`, `checks/scoreboard_v2.sql`, ADRs 0005-0006 |
 | 8. Improvement and memo | done | 52ec6b7, 67be914 | ADR 0008, `checks/cart_signal.sql`, `evidence/checks/cart_signal.txt`, `memo_to_nana.md` |
-| 9. Stretch | done | the stage 9 commit | ADR 0009, `evidence/kafka/kafka_run.txt`, `jobs/kloudkart/feed.py` (`read_topic`) |
+| 9. Stretch | done | fb5d88b | ADR 0009, `evidence/kafka/kafka_run.txt`, `jobs/kloudkart/feed.py` (`read_topic`) |
 
 ## Decisions (ADRs)
 

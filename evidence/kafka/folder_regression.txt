@@ -1,0 +1,34 @@
+# Stage 9 regression check: the default folder job still works after the --kafka change (test data; Spark 2 CPU / 4 GB, PostgreSQL 16)
+
+11:28:56 UTC  topic job stopped, Redpanda stopped
+--- .\ops.ps1 start (folder, the default)
+started
+--- job log: how it started
+reading /opt/kloudkart/landing/live, checkpoint /opt/kloudkart/state/stream_events, archive /opt/kloudkart/landing/archive
+11:29:19 UTC  feeding the folder for 1 minute (same cohort as the topic run, so mostly repeats)
+11:30:22 UTC  status shows waiting : nothing
+--- ledger rows written by the folder job since it started
+ files | lines | new | repeats | quarantined | every_file_adds_up 
+-------+-------+-----+---------+-------------+--------------------
+    20 |  1622 |   0 |    1620 |           2 | t
+(1 row)
+
+--- files archived after their batch committed
+139 file(s) in landing\archive
+--- checks\check_totals.sql
+item,value
+ledger: files,110
+ledger: query runs (checkpoints),2
+ledger: micro-batches,85
+ledger: data lines,8631
+ledger: new events,4676
+ledger: repeats,3947
+ledger: quarantined,8
+event: rows,4676
+event: purchases,127
+scoreboard: events (must equal event rows),4676
+scoreboard: purchases,127
+event: category_conflicts_catalogue,22
+event: usable price on a catalogue product,4604
+event: ... of which not the catalogue price,0
+quarantine: distinct lines per file,8
