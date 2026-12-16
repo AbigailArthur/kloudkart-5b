@@ -42,7 +42,7 @@ the order the work was done, not by the stages above; this is the mapping.
 | 3. Prove it | done | f2753a4, 910cf53, b08f6c6 | re-upload: `evidence/stream/backfill_normal.csv`; kill: `evidence/drills/drill1_kill_mid_batch.txt`; late data: `checks/late_data.sql`; totals: `checks/check_totals.sql` |
 | 4. Freshness | done | aa17b63 (labelled "Stage 3"), d415768 | `latency_report.md`, ADR 0004, `evidence/stream/` |
 | 5. Alert | done | 6322094 (labelled "Stage 4") | `ops.ps1 monitor`, ADR 0005, `evidence/ops/alert_test.txt` |
-| 6. Load test | in progress | | `loadtest/` |
+| 6. Load test | done | 5bc4ba0, and the ADR 0007 commit | `loadtest/results/load_test.csv`, ADR 0007 |
 | 7. Drills | rehearsed; runbook and post-mortem to write | 910cf53 (labelled "Stage 5") | `evidence/drills/`, ADR 0006 |
 | 8. Improvement and memo | to do | | |
 | 9. Stretch | to do | | |
