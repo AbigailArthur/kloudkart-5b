@@ -1,9 +1,9 @@
 # Runbook: live shopper activity
 
 For whoever is on call. You do not need to know the code. Every command runs in
-Windows PowerShell from the project folder:
+Windows PowerShell from the project folder (the folder that holds this file), for example:
 
-    cd C:\Users\AbigailArthur\Desktop\kloudkart-5b
+    cd C:\path\to\kloudkart-5b
 
 ## 1. What is running
 
@@ -179,3 +179,21 @@ Escalate to the pipeline owner when a restart does not help, when reconcile
 reports missing events, or when `check_totals.sql` shows a mismatch. Bring the
 last 50 lines of `checkpoints\stream_events.log`, the output of
 `.\ops.ps1 status`, and the alert mail.
+
+## 10. Only if the job reads the Kafka topic instead of the folder
+
+The normal setup reads the folder. Topic mode (ADR 0009) is started with
+`.\ops.ps1 start -Kafka`, and `.\ops.ps1 status` then shows `reading topic shopper-events`
+in the job log.
+
+- The freshness alert, the `waiting` line of `.\ops.ps1 status` and `.\ops.ps1 reconcile`
+  watch the folder only. In topic mode, check the `last commit` line of `.\ops.ps1 status`:
+  while the feed is active it must be seconds old.
+- Job not running: `.\ops.ps1 start -Kafka`. It continues from its checkpoint
+  (`/opt/kloudkart/state/stream_events_kafka`); as in section 5, do not delete it.
+- Checkpoint damaged: stop, delete `/opt/kloudkart/state/stream_events_kafka` (not the folder
+  job's checkpoint), start with `-Kafka`. The job re-reads every message still on the topic and
+  skips everything already stored.
+- The topic keeps messages for 7 days. If the job was down longer, escalate (section 9): the
+  missing messages must be re-sent from the source files.
+- Prove the numbers with section 6, step 2 (`check_totals.sql`).

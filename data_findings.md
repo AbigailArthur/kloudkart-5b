@@ -145,7 +145,7 @@ what looks wrong but is not.
   totals unchanged.
 - **Handling:** category from a reference table of the 26 products; a
   disagreeing label is flagged `category_conflicts_catalogue`. Unknown products
-  keep the feed's label (ADR to be written in stage 2).
+  keep the feed's label (ADR 0003).
 
 ### 9. Rows cut short
 

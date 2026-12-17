@@ -47,6 +47,48 @@ the default.
 - **A kill or restart.** Spark keeps the topic offsets in its checkpoint, and each batch commits in
   one transaction, so ADR 0001's argument applies unchanged.
 
+## Where the job's position is kept
+
+In Spark's checkpoint (`stream_events_kafka/offsets`): for each batch, one offset per partition,
+written before the batch runs and marked done after it commits. Not on the broker. Spark's Kafka
+source does not commit offsets to a consumer group, and `rpk group list` shows no group at all
+(evidence/kafka/topic_config.txt). Why that matters:
+
+- **Restart:** the job carries on from the checkpoint's offsets. A batch that was in flight runs
+  again, and the dedupe makes the second run add nothing.
+- **Checkpoint lost:** the broker does not know where the job was. With `startingOffsets = earliest`,
+  a new checkpoint re-reads every message still on the topic, and every event already stored is
+  skipped: a re-read, not a wrong number. With `latest`, messages sent while the job was down would
+  be skipped silently, so `earliest` is deliberate.
+- **Monitoring:** broker tools show no lag for this job, because there is no group to measure. Lag
+  has to be measured against the checkpoint (see Cost if wrong).
+
+## Partitions: ordering and scaling
+
+- **Ordering** holds only within a partition. The generator keys each message by session, so a
+  shopper's events, and every copy of one event, go to the same partition in order. Nothing in the
+  job needs order across partitions: counts are rebuilt from stored events.
+- **Scaling:** Spark reads each partition with one task per batch, so 3 partitions allow at most 3
+  parallel readers. The container has 2 CPUs, so 3 is enough today; more cores need more partitions.
+  Partitions can be added but never removed, and adding them moves some sessions to a new partition.
+  The dedupe still holds then; only which copy of a repeat is kept could change.
+- **Balance:** 2,416, 2,315 and 2,278 messages on the three partitions.
+
+## Retention and recovery
+
+The topic keeps messages for 7 days (`retention.ms` 604800000), with no size limit
+(`retention.bytes` -1), and deletes them after that (`cleanup.policy` delete): the broker's
+defaults, read from the broker (evidence/kafka/topic_config.txt). Old messages are deleted a whole
+segment at a time, so some stay longer, but 7 days is what can be relied on.
+
+- The job can be down for up to 7 days and catch up from the topic alone.
+- If it is down longer, unread messages are gone. Spark then stops with an error (failOnDataLoss,
+  its default) rather than skip them, and recovery needs the source files.
+- A lost checkpoint can be rebuilt only from the last 7 days of messages. Older events are already
+  stored, so nothing is lost by that.
+- At Nana's 1.6 events/s, 7 days is about one million messages of about 80 bytes: under 100 MB
+  (an estimate, not measured).
+
 ## Evidence
 
 From evidence/kafka/kafka_run.txt: Spark 2 CPU / 4 GB, PostgreSQL 16, Redpanda 1 CPU / 1.5 GB, test
@@ -80,13 +122,21 @@ data.
   - Reconcile by re-reading the topic from its first message with a separate checkpoint.
 - **Not re-drilled on the topic.** The kill mid-batch, the checkpoint loss and the load test rest on
   the folder runs plus the argument above.
-- **The re-upload covered half the feed.** The generator's replay re-sent 30 of the 60 files. Every line it sent was a
-  repeat or quarantined; the other 30 files were not tested on the topic.
-- **Retention.** Recovering from a lost checkpoint, and any reconcile, need the messages still on
-  the topic. If the broker deletes messages the job has not read, Spark stops with an error (its
-  default, failOnDataLoss) rather than skip them silently.
+- **The re-upload covered half the feed.** The generator's replay re-sent 30 of the 60 files.
+  Every line it sent was a repeat or quarantined; the other 30 files were not tested on the topic.
+- **Retention.** A job down for more than 7 days cannot catch up from the topic alone (see
+  Retention and recovery).
 - **Freshness.** The topic was about 0.7 s slower at the median. The cause was not investigated; it
   stays far inside the limit.
-- **Cost.** Redpanda takes 1 CPU and 1.5 GB of the same machine. ADR 0007's verdict holds more
-  strongly here: at this volume a queue is one more service to run, so the folder stays the default
-  until there is a reason to change.
+- **Cost.** Redpanda takes 1 CPU and 1.5 GB of the same machine.
+
+## Recommendation
+
+Do not make the swap for the trial: at 1.6 events/s a queue is one more service to run, watch and
+recover, for no gain Nana would notice. The swap is ready when needed: one flag in the job, plus the
+lag alert and topic reconcile described above.
+
+Re-decide by **30 June 2027**, halfway to the expected tripling, or earlier if any of these happens:
+- a second system needs the same events (a queue lets each reader keep its own position);
+- sustained volume approaches 500 events/s (ADR 0007);
+- the web team can publish to a queue more easily than write files.

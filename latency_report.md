@@ -72,7 +72,9 @@ projected from the measured growth, would pass 30 s within about an hour. ADR 00
   give about 5 to 6 s (estimate: 5 s average wait plus one trigger) at less CPU.
 - Start-up: about 9 to 18 s for the first batch after every start; a running
   job does not pay it. A restart is therefore visible, but stays inside 30 s.
-- Volume: the load test (README stage 6) measures how far beyond this rate the
-  same setup stays inside the target.
+- Volume: in the load test (ADR 0007) the 95th percentile stayed under 30 s up to 780
+  events/s (8.49 s), 30 times this feed; at 1,300 events/s the pipeline fell behind.
+- Source: reading the same feed from a Kafka-API topic instead of the folder gave a median of
+  2.30 s and a 95th percentile of 3.20 s (ADR 0009).
 - Freshness is watched continuously by `ops.ps1 monitor` (ADR 0005), which
   mails when the oldest waiting file passes 30 s.

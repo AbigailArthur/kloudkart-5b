@@ -1,0 +1,29 @@
+# The shopper-events topic: retention, partitions and consumer groups, read from the broker (Redpanda v26.2.3, 1 CPU / 1.5 GB)
+
+--- rpk topic describe shopper-events (summary and partitions)
+SUMMARY
+NAME        shopper-events
+PARTITIONS  3
+REPLICAS    1
+CONFIGS
+KEY                                   VALUE          SOURCE
+cleanup.policy                        delete         DEFAULT_CONFIG
+delete.retention.ms                   -1             DEFAULT_CONFIG
+initial.retention.local.target.bytes  -1             DEFAULT_CONFIG
+initial.retention.local.target.ms     -1             DEFAULT_CONFIG
+retention.bytes                       -1             DEFAULT_CONFIG
+retention.local.target.bytes          -1             DEFAULT_CONFIG
+retention.local.target.ms             86400000       DEFAULT_CONFIG
+retention.ms                          604800000      DEFAULT_CONFIG
+segment.ms                            1209600000     DEFAULT_CONFIG
+PARTITIONS
+PARTITION  LEADER  EPOCH  REPLICAS  LOG-START-OFFSET  HIGH-WATERMARK
+0          0       2      [0]       0                 2416
+1          0       2      [0]       0                 2315
+2          0       2      [0]       0                 2278
+--- rpk cluster config: the broker-wide retention default
+604800000
+null
+--- rpk group list: consumer groups that have committed offsets on the broker
+BROKER  GROUP
+(end)
